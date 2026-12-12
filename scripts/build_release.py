@@ -19,7 +19,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = "wineauction-plugin/"
-VERSION = "1.3.4"
+VERSION = "1.4.0"
+MCP_URL = "https://wineauction.ai/api/mcp"
 FIXTURE_ATTACHMENT = (
     "https://github.com/antyser/wineauction-plugin/releases/download/"
     "v1.1.0/newsletter-30-rows.txt"
@@ -114,6 +115,20 @@ def check_manifest(files: dict[str, bytes]) -> None:
     registry = read_json(files, "server.json")
     require(registry.get("version") == portable["version"], "server.json version is out of sync")
     require(portable.get("author", {}).get("name") == "LemonCube LLC", "publisher is not LemonCube LLC")
+    gemini = read_json(files, "gemini-extension.json")
+    require(gemini.get("name") == portable["name"], "Gemini CLI extension identity differs")
+    require(gemini.get("version") == portable["version"], "gemini-extension.json version is out of sync")
+    gemini_server = gemini.get("mcpServers", {}).get("wineauction", {})
+    require(gemini_server == {"type": "http", "url": MCP_URL}, "Gemini CLI MCP server changed")
+    antigravity = read_json(files, ".antigravity-plugin/plugin.json")
+    require(antigravity.get("name") == portable["name"], "Antigravity plugin identity differs")
+    require(antigravity.get("version") == portable["version"], "Antigravity plugin version is out of sync")
+    for field in ("displayName", "description", "logo", "author"):
+        require(antigravity.get(field), f"Antigravity plugin is missing {field}")
+    require(antigravity["logo"] in files, "Antigravity logo asset is missing")
+    require(1 <= len(antigravity.get("suggestedPrompts", [])) <= 3, "Antigravity plugin needs one to three suggested prompts")
+    antigravity_mcp = read_json(files, "mcp_config.json")
+    require(antigravity_mcp.get("mcpServers", {}).get("wineauction") == {"serverUrl": MCP_URL}, "Antigravity MCP server changed")
 
     extension = portable.get("extensions", {}).get("com.openai", {})
     interface = extension.get("interface", {})
@@ -131,7 +146,7 @@ def check_manifest(files: dict[str, bytes]) -> None:
     mcp = read_json(files, "mcp.json")
     server = mcp.get("mcpServers", {}).get("wineauction", {})
     require(server.get("type") == "streamable-http", "portable MCP server transport changed")
-    require(server.get("url") == "https://wineauction.ai/api/mcp", "portable MCP URL changed")
+    require(server.get("url") == MCP_URL, "portable MCP URL changed")
     auth = server.get("extensions", {}).get("com.openai", {}).get("auth", {})
     require(auth.get("type") == "oauth", "portable MCP OAuth configuration is missing")
     require(auth.get("client", {}).get("mode") == "dcr", "portable MCP DCR mode changed")
@@ -201,6 +216,9 @@ def check_archive(archive_path: Path, revision: str) -> None:
         ".claude-plugin/plugin.json",
         ".claude-plugin/marketplace.json",
         ".agents/plugins/marketplace.json",
+        "gemini-extension.json",
+        ".antigravity-plugin/plugin.json",
+        "mcp_config.json",
         "README.md",
         "skills/restaurant-wine-list/SKILL.md",
         "skills/restaurant-wine-list/agents/openai.yaml",

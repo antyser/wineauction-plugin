@@ -9,7 +9,7 @@ Show value first: one question, a real answer, then an offer to remember. Write 
 
 ## Asking
 
-Use the client's own question tool when it has one: `AskUserQuestion` in Claude Code and Cowork (options plus the automatic "Other" free-text answer), `request_user_input` in Codex. Without one, ask in plain text with numbered options and accept a free answer.
+Use the client's own question tool when it has one: `AskUserQuestion` in Claude Code and Cowork (options plus the automatic "Other" free-text answer), `request_user_input` in Codex, `ask_user` in Gemini CLI. Without one, ask in plain text with numbered options and accept a free answer.
 
 ## Steps
 
