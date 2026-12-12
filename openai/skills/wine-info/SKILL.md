@@ -1,6 +1,6 @@
 ---
 name: wine-info
-description: "Look up wines and where they are offered: retail and auction reference prices, past auction results, vintage-by-vintage prices, critic reviews and current offers, cheapest first. Use it whenever someone asks in any language what a named wine, producer, vintage or region costs, sells for or is worth, or where it is sold: \"how much is 2015 Lafite\", \"what's DRC La Tâche worth\", \"Opus One 2018 多少钱\", \"Petrus 2010 贵不贵\", \"I'm getting a 2005 Vega Sicilia as a gift, is it expensive?\", \"which Meursault vintage is the best value\", \"what did Screaming Eagle 2012 fetch at auction\", \"what did critics say about it\", \"where can I buy 2019 Roulot Meursault\", \"cheapest place to get Krug Grande Cuvée\", or wants wines within a budget: \"good Barolo under $80 I can buy now\", \"a Napa Cabernet under $100 as a gift\". The user brings no quoted price, no bottles they own and no list of their own."
+description: "Use when the user asks for wine-related information, including retail prices, auction results, restaurant wine list prices, vintage comparisons, critic reviews and where a wine is offered now. Gives retail and auction reference prices and current offers, cheapest first. Examples: \"How much is 2015 Lafite?\"; \"Is there a good deal in this retail offer from my mailing list?\"; \"Scan this wine list and tell me which bottles are fairly priced.\"; \"What did Screaming Eagle 2012 sell for at auction?\"; \"Where can I buy 2019 Roulot Meursault?\"; \"Which Meursault vintage is the best value?\""
 ---
 
 # Wine info
