@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "wineauction": {
+      "serverUrl": "https://wineauction.ai/api/mcp"
+    }
+  }
+}

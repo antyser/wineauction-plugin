@@ -1,0 +1,11 @@
+{
+  "name": "wineauction",
+  "version": "1.4.0",
+  "description": "Wine prices from retail, auction and restaurant data: check wine lists, merchant offers and auction lots, look up a wine, value a cellar.",
+  "mcpServers": {
+    "wineauction": {
+      "type": "http",
+      "url": "https://wineauction.ai/api/mcp"
+    }
+  }
+}

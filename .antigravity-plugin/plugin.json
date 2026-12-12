@@ -1,0 +1,18 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "wineauction",
+  "displayName": "WineAuction",
+  "version": "1.4.0",
+  "description": "Wine prices from retail, auction and restaurant data: check wine lists, merchant offers and auction lots, look up a wine, value a cellar.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Set up WineAuction",
+    "How much is 2015 Château Lafite Rothschild at retail and at auction?",
+    "Which K&L auction lots ending this week are below market?"
+  ],
+  "author": { "name": "LemonCube LLC", "url": "https://wineauction.ai" },
+  "homepage": "https://wineauction.ai/mcp",
+  "repository": "https://github.com/antyser/wineauction-plugin",
+  "license": "MIT",
+  "keywords": ["wine", "auction", "pricing"]
+}

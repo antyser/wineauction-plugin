@@ -15,7 +15,7 @@ Compare presented wine offers with retail and auction market prices, and find wi
   - `setup`: run it once after installing ("Set up WineAuction"). It asks what wine, price or list you are looking at, or shows a live auction lot below market, answers with real prices, offers to remember how you buy wine and your budget as your preference note, and suggests three next questions. On request it sets up a recurring check of your inbox for good merchant deals in your own client.
   - `wineauction-reference`: shared tool fields, price-reading rules, list parsing and the HTML report renderer that the skills above link to.
 
-Version 1.3.4 rewords the OpenAI package's skill descriptions without comparisons to other sources and leaves the settings line out of that package. Version 1.3.3 offers one optional line for your assistant's settings (Claude: Your Claude > Instructions; ChatGPT: Custom instructions) so it checks WineAuction in every chat, after setup or after saving preferences. Version 1.3.2 makes the skills trigger on wine price, value and where-to-buy questions that never name WineAuction. Version 1.3.1 adds the `wine-preferences` skill. Version 1.3.0 added the `setup` skill and two tools, `get_preference` and `save_preference`, for your wine preference note.
+Version 1.4.0 adds Gemini: a Gemini CLI extension (`gemini-extension.json`) and an Antigravity plugin (`.antigravity-plugin/plugin.json`, `mcp_config.json`) with the same skills and connector. Version 1.3.4 rewords the OpenAI package's skill descriptions without comparisons to other sources and leaves the settings line out of that package. Version 1.3.3 offers one optional line for your assistant's settings (Claude: Your Claude > Instructions; ChatGPT: Custom instructions) so it checks WineAuction in every chat, after setup or after saving preferences. Version 1.3.2 makes the skills trigger on wine price, value and where-to-buy questions that never name WineAuction. Version 1.3.1 adds the `wine-preferences` skill. Version 1.3.0 added the `setup` skill and two tools, `get_preference` and `save_preference`, for your wine preference note.
 
 ## Install
 
@@ -34,13 +34,33 @@ Codex:
 codex plugin marketplace add antyser/wineauction-plugin
 ```
 
-Then install **WineAuction** from the plugin directory and sign in when asked. The repo carries both manifests: `.claude-plugin/` and `.mcp.json` for Claude, `plugin.json`, `mcp.json` and `.agents/plugins/` for OpenAI. The skills in `skills/` are shared.
+Then install **WineAuction** from the plugin directory and sign in when asked.
+
+Gemini CLI:
+
+```
+gemini extensions install https://github.com/antyser/wineauction-plugin
+```
+
+Then run `/mcp auth wineauction` in Gemini CLI and sign in with your WineAuction account.
+
+Antigravity (app and CLI):
+
+```
+agy plugin install https://github.com/antyser/wineauction-plugin
+```
+
+Antigravity opens a browser to sign in the first time the WineAuction server connects.
+
+Gemini app (gemini.google.com, connector only): open Settings, then Connected Apps, click Add a custom app, paste `https://wineauction.ai/api/mcp`, click Next and sign in with your WineAuction account. Google currently offers custom apps to personal accounts in the US, in English. Type `@WineAuction` in a prompt to use it.
 
 Claude (web, desktop and Cowork), connector only: open Customize > Connectors, search for **WineAuction** in the directory, click Connect and sign in with your WineAuction account.
 
 Claude with the skills: go to Customize > Plugins, add the marketplace `antyser/wineauction-plugin`, then install **WineAuction**. Open the plugin's Connectors tab and connect the WineAuction connector, signing in with your WineAuction account.
 
 ChatGPT (connector only, until the plugin is listed in ChatGPT's directory): open chatgpt.com/plugins, click Add, then Add custom MCP server. Name it WineAuction, paste `https://wineauction.ai/api/mcp`, keep Authentication on OAuth, tick "I understand and want to continue", click Create as a plugin, and sign in with your WineAuction account.
+
+The repo carries one manifest set per client: `.claude-plugin/` and `.mcp.json` for Claude, `plugin.json`, `mcp.json` and `.agents/plugins/` for OpenAI, `gemini-extension.json` for Gemini CLI, and `.antigravity-plugin/plugin.json` with `mcp_config.json` for Antigravity. The skills in `skills/` are shared.
 
 Step-by-step instructions for every app are at [wineauction.ai/mcp](https://wineauction.ai/mcp).
 
@@ -60,7 +80,7 @@ Open an issue at [github.com/antyser/wineauction-plugin/issues](https://github.c
 
 ## Build and verify a release
 
-Both versioned manifests and `server.json` use the same release version. `server.json` is the official MCP Registry entry; `.github/workflows/mcp-registry.yml` publishes it when it changes on `main`, and the registry only accepts a new version. The portable package keeps `plugin.json`, `mcp.json`, `skills/` and `assets/` at the repository root; the Claude marketplace manifests remain available alongside them. The 30-row newsletter under `review/fixtures/` is synthetic supplied-price input for workflow review, not a set of real merchant offers or market references.
+All versioned manifests (`plugin.json`, `.claude-plugin/plugin.json`, `gemini-extension.json`, `.antigravity-plugin/plugin.json`) and `server.json` use the same release version. `server.json` is the official MCP Registry entry; `.github/workflows/mcp-registry.yml` publishes it when it changes on `main`, and the registry only accepts a new version. The portable package keeps `plugin.json`, `mcp.json`, `skills/` and `assets/` at the repository root; the Claude marketplace manifests remain available alongside them. The 30-row newsletter under `review/fixtures/` is synthetic supplied-price input for workflow review, not a set of real merchant offers or market references.
 
 Natural-language skill-routing examples are kept separately in `review/trigger-cases.json`, one per task skill; the OpenAI review cases continue to cover the six connector tools and the existing workflow examples.
 
@@ -70,7 +90,7 @@ After committing the release candidate, build the ZIP from tracked files with:
 python3 scripts/build_release.py
 ```
 
-The default output is `~/Downloads/wineauction-plugin-1.3.4.zip`. To verify a candidate commit and its packaged renderer, run:
+The default output is `~/Downloads/wineauction-plugin-1.4.0.zip`. To verify a candidate commit and its packaged renderer, run:
 
 ```
 scripts/local_ci.sh "$(git rev-parse HEAD)"
@@ -83,6 +103,6 @@ The local check requires a clean checkout at the supplied commit, validates the 
 OpenAI's plugin review does not accept two skills, so the ZIP uploaded to OpenAI is a variant of the full plugin, built from the same commit:
 
 - `python3 scripts/build_release.py` builds the full plugin for Claude and Codex (all six task skills and `skills/wineauction-reference`).
-- `python3 scripts/build_openai_package.py` builds `~/Downloads/wineauction-plugin-1.3.4-openai.zip`. It drops `skills/auction-lots` and `skills/setup` (app onboarding is not accepted for broad discovery; `wine-preferences` carries the preference note instead), moves `skills/wineauction-reference` to a root `shared/` folder without its `SKILL.md` and `agents/`, rewrites the `../wineauction-reference/` links to `../../shared/`, keeps only `plugin.json`, `mcp.json`, `LICENSE`, `assets/`, `skills/` and `shared/`, and applies the files under `openai/` over the result (same paths as in the package): the app-name `plugin.json`, an `mcp.json` without its own OAuth block, an OpenAI-specific `README.md`, the task `SKILL.md` files that need neutral wording (including `wine-preferences` without the every-chat settings line) (the overlay never holds a dropped skill, and its `plugin.json` has no `onboardingSkill`) and the shared references that use neutral price-research wording. The full plugin ZIP also carries `openai/`; the repo has no `.gitattributes` export rules because the Claude directory rejects them.
+- `python3 scripts/build_openai_package.py` builds `~/Downloads/wineauction-plugin-1.4.0-openai.zip`. It drops `skills/auction-lots` and `skills/setup` (app onboarding is not accepted for broad discovery; `wine-preferences` carries the preference note instead), moves `skills/wineauction-reference` to a root `shared/` folder without its `SKILL.md` and `agents/`, rewrites the `../wineauction-reference/` links to `../../shared/`, keeps only `plugin.json`, `mcp.json`, `LICENSE`, `assets/`, `skills/` and `shared/`, and applies the files under `openai/` over the result (same paths as in the package): the app-name `plugin.json`, an `mcp.json` without its own OAuth block, an OpenAI-specific `README.md`, the task `SKILL.md` files that need neutral wording (including `wine-preferences` without the every-chat settings line) (the overlay never holds a dropped skill, and its `plugin.json` has no `onboardingSkill`) and the shared references that use neutral price-research wording. The full plugin ZIP also carries `openai/`; the repo has no `.gitattributes` export rules because the Claude directory rejects them.
 
 The OpenAI build checks that no file links to a missing path, that nothing still references `auction-lots` or `wineauction-reference`, and that no secret-like material is packaged. Both builds run in `scripts/local_ci.sh`. Edit the `openai/` copy, not the tracked file, to change what OpenAI receives.
