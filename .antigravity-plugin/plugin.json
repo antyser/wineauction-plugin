@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "wineauction",
   "displayName": "WineAuction",
-  "version": "1.4.2",
+  "version": "1.4.3",
   "description": "Wine prices from retail, auction and restaurant data: check wine lists, merchant offers and auction lots, look up a wine, value a cellar.",
   "logo": "assets/logo.png",
   "suggestedPrompts": [

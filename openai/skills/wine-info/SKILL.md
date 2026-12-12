@@ -1,6 +1,6 @@
 ---
 name: wine-info
-description: "Look up the price of a named bottle of wine: what wine shops charge for it now, what it sold for at auction, what restaurants list it for, how its vintages compare and what critics wrote. Use it when the user names a wine, producer or vintage and asks what it costs at retail, what it fetched at auction or what a restaurant charges for it: \"how much is 2015 Lafite\", \"Opus One 2018 多少钱\", \"what did Screaming Eagle 2012 sell for at auction\", \"where can I buy 2019 Roulot Meursault\", \"which Meursault vintage is the best value\". The user brings no price they were quoted and no list of their own."
+description: "Use when the user asks for wine-related information, including retail prices, auction results, restaurant wine list prices, vintage comparisons, critic reviews and where a wine is offered now. Gives retail and auction reference prices and current offers, cheapest first. Examples: \"How much is 2015 Lafite?\"; \"Is there a good deal in this retail offer from my mailing list?\"; \"Scan this wine list and tell me which bottles are fairly priced.\"; \"What did Screaming Eagle 2012 sell for at auction?\"; \"Where can I buy 2019 Roulot Meursault?\"; \"Which Meursault vintage is the best value?\""
 ---
 
 # Wine info
