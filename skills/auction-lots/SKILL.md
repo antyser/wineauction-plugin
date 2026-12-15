@@ -41,6 +41,6 @@ For each highlighted lot also give the auction median with its sale count and la
 
 ## Recurring watch
 
-When the user wants a regular check and the client supports scheduled tasks, suggest one that reruns the same `list_offers` query before each sale's end. Report only lots that are new or further below a reference than last time, comparing with the previous run in the conversation. Do not store the watch anywhere else.
+After answering about live lots in a sale or house, offer a watch as [recurring-watch.md](../wineauction-reference/references/recurring-watch.md) describes, for example the same `list_offers` query every morning until the sale ends. Set it up there when the user says yes or asks for a regular check.
 
 These tools cannot place bids. When asked to bid, say so and offer to research the lot instead.

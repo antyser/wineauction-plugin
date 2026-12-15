@@ -1,6 +1,6 @@
 {
   "name": "wineauction",
-  "version": "1.4.3",
+  "version": "1.4.4",
   "description": "Wine prices from retail, auction and restaurant data: check wine lists, merchant offers and auction lots, look up a wine, value a cellar.",
   "mcpServers": {
     "wineauction": {
