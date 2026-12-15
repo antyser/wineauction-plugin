@@ -26,6 +26,6 @@ Pass `skill: "wine-info"` on every WineAuction tool call you make for this skill
 
 ## Recurring check
 
-When the user wants a regular check and the client supports scheduled tasks, suggest a weekly one that reruns the same query. Report only offers that are new or cheaper than last time, comparing with the previous run in the conversation. Do not store the watch anywhere else.
+After answering where to buy a wine, or which wines to buy in a region or budget, offer a watch as [recurring-watch.md](../wineauction-reference/references/recurring-watch.md) describes, for example offers on that wine under a price, or offers on the wines just found (their `lwin7`s, up to 10) at least 20% below market. Set it up there when the user says yes or asks for a regular check.
 
 These tools cannot buy or reserve anything; links go to the seller's own page.
