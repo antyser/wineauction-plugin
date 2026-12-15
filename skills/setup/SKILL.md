@@ -37,7 +37,7 @@ Use the client's own question tool when it has one: `AskUserQuestion` in Claude 
    - "Is $120 a fair price for Barolo 2016 at my shop?"
    - "Which bottles on this list are least marked up?" (with a photo of a list)
    - "Show me lots under $100 ending today that sell below retail."
-   When the client can search an email inbox and schedule a recurring task, make one of the three "Watch my inbox for good wine deals" (see [Deal watch](#deal-watch)).
+   When the client can schedule a recurring task, make one of the three a watch fitted to the answer, such as "Check K&L and Acker every morning for lots 20% below market", set up with [recurring-watch.md](../wineauction-reference/references/recurring-watch.md) when sent. When it can also search an email inbox, "Watch my inbox for good wine deals" (see [Deal watch](#deal-watch)) may take that place.
 5. After the user has seen a real answer, offer the optional settings line in its own message, as [wine-preferences](../wine-preferences/SKILL.md#every-chat) describes.
 
 ## Deal watch

@@ -25,6 +25,10 @@ Pass `skill: "merchant-offer-check"` on every WineAuction tool call you make for
 - For a list: the five rows furthest below a reference, leaving out flagged rows; anything clearly above both references; pre-arrival and futures rows marked as such.
 - When the user also asks about reviews, call `search_wines` with the matched `lwin7` and `vintage` and quote `reviews[]` as the wine-info skill does.
 
+## Store watch
+
+After checking a named store's listing or a quote for a wine the user is still shopping for, offer a watch as [recurring-watch.md](../wineauction-reference/references/recurring-watch.md) describes, for example that store's offers at least 20% below the auction median, or new offers on that wine below the quoted price. Set it up there when the user says yes. For merchant emails, use the inbox deal watch below instead.
+
 ## Inbox deal watch
 
 When the user wants new merchant emails checked on a schedule (often offered by the setup skill) and the client has both an email connector it can search and a scheduled-task tool, create a recurring task whose prompt does this on each run:
