@@ -26,6 +26,6 @@ Pass `skill: "wine-info"` on every WineAuction tool call you make for this skill
 
 ## Recurring check
 
-After answering where to buy a wine, or which wines to buy in a region or budget, offer a watch as [recurring-watch.md](../wineauction-reference/references/recurring-watch.md) describes, for example new offers on that wine below a price, or lots in that region at least 20% below market. Set it up there when the user says yes or asks for a regular check.
+After answering where to buy a wine, or which wines to buy in a region or budget, offer a watch as [recurring-watch.md](../wineauction-reference/references/recurring-watch.md) describes, for example offers on that wine under a price, or offers on the wines just found (their `lwin7`s, up to 10) at least 20% below market. Set it up there when the user says yes or asks for a regular check.
 
 These tools cannot buy or reserve anything; links go to the seller's own page.

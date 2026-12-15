@@ -30,6 +30,8 @@ List offers: every offer for one wine (pass `wine_id`) or for a few named wines 
 | `resolved_wines[]` | Only with `wines`, as in `search_wines`. |
 | `notice` | Present when there is something the caller should know. |
 | `has_more`, `next_cursor`, `as_of` | Paging and data time. |
+| `usage` | Wine lookups left after this call: `remaining_lookups`, `limit`, `period` (month or day), `resets_at`. |
+| `usage_limit` | Present when the account's lookups are used up: `message`, `upgrade_url`, `resets_at`; `offers` is then empty. |
 
 ## Offer row
 

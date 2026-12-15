@@ -27,13 +27,13 @@ Pass `skill: "merchant-offer-check"` on every WineAuction tool call you make for
 
 ## Store watch
 
-After checking a named store's listing or a quote for a wine the user is still shopping for, offer a watch as [recurring-watch.md](../wineauction-reference/references/recurring-watch.md) describes, for example that store's offers at least 20% below the auction median, or new offers on that wine below the quoted price. Set it up there when the user says yes. For merchant emails, use the inbox deal watch below instead.
+After checking a named store's listing or a quote for a wine the user is still shopping for, offer a watch as [recurring-watch.md](../wineauction-reference/references/recurring-watch.md) describes, for example that store's offers at least 20% below market, or offers on that wine under the quoted price. Set it up there when the user says yes. For merchant emails, use the inbox deal watch below instead.
 
 ## Inbox deal watch
 
 When the user wants new merchant emails checked on a schedule (often offered by the setup skill) and the client has both an email connector it can search and a scheduled-task tool, create a recurring task whose prompt does this on each run:
 
-1. Search the inbox for wine merchant emails and newsletters received since the previous run (first run: the last 7 days). Skip emails already checked in an earlier run.
+1. Search the inbox for wine merchant emails and newsletters received since the previous run (first run: the last 7 days). When the previous run is not available in the task's history, use the last day for a daily task and the last 7 days for a weekly one.
 2. Parse each email's offers into rows as in step 1 above and evaluate them with `evaluate_offers`, 25 rows per call.
 3. Keep only rows that meet the user's threshold (default: `discount_vs_retail_pct` at least 20), leaving out flagged rows and weak matches. Rank by discount, then by fit with the user's saved preference note (`get_preference`) when there is one.
 4. Report only deals not reported in an earlier run: wine and vintage, merchant, price per 750 ml, both references and discounts, and the email's subject and date. Nothing new → a one-line "no new deals" or no notification, as the client allows.
