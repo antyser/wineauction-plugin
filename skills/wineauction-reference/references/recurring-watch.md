@@ -16,19 +16,22 @@ Offer it at most once per conversation; a watch suggested among the setup skill'
 
 Only after the user says yes.
 
-1. Confirm in one message: what to watch, how often (daily for auctions ending soon, else weekly), and the threshold. Use their saved preference note (`get_preference`) for the price range when they give none.
+1. Confirm in one message: what to watch, how often, and the threshold. Default to once a day, or weekly for a store; never more often than daily unless the account has no monthly limit (`usage.period` is `day`). Use their saved preference note (`get_preference`) for the price range when they give none.
 2. Build one `list_offers` call ([fields](tools/list_offers.md)). It needs a scope: a `wine_id`, a `wines` list (up to 10 `lwin7`s), or one place (`auction_slug`, one `house` or `merchant_id`, with `offer_type`). Add the user's filters (`region`, `color`, `max_price_usd`, `mixed_lot`).
    - A price threshold ("under $300"): `max_price_usd` and `sort: price_asc`, no discount floor.
    - A deal threshold: `min_discount_pct` (default 20; it matches offers that far below either the retail or the auction reference) with a `discount_vs_retail` or `discount_vs_auction` sort.
    - `limit` 25 is enough for one report.
 
-   One call is one wine lookup, so a daily watch uses about 30 lookups a month; a watch over two houses or sales is two calls per run. Do not run `search_wines` batches or `evaluate_offers` on every run. Say the cost in one line.
+   One call is one wine lookup however many wines it lists, so put every watched wine in one `wines` list rather than one call per wine. A daily watch uses about 30 lookups a month; a watch over two houses or sales is two calls per run. Do not run `search_wines` batches or `evaluate_offers` on every run.
+
+   Check the cost against the account: the last WineAuction answer's `usage` gives `remaining_lookups`, `limit` and `resets_at`. With a monthly limit, say in one line how many lookups the watch uses a month and whether what is left covers it until `resets_at`. If the user asks for hourly runs, say how many days the allowance would last (calls per run × runs per day) and suggest daily instead.
 3. Create the task with the client's scheduling tool. Its prompt:
    - Make that `list_offers` call with `skill` set to the skill that offered the watch.
    - Leave out mixed lots without references and rows whose reference rests on one or two offers or sales ([prices.md](prices.md)).
    - When the previous run's report is available in the task's history, report only offers whose `offer_id` is new or whose `price_per_bottle_usd` dropped; otherwise report the current top five and say they may repeat.
    - For each: wine and vintage, seller, price per 750 ml, both references and discounts, the auction end time, and the seller and wineauction.ai links. Nothing to report → one line or no notification, as the client allows.
-   - When the answer has a `usage_limit` object (the account's lookups are used up until `resets_at`), report its `message` and `upgrade_url` once and stop that run.
+   - When the answer's `usage` shows a monthly limit with fewer `remaining_lookups` than the runs left before `resets_at`, say once that the watch will stop when they run out and suggest running it less often.
+   - When the answer has a `usage_limit` object (the account's lookups are used up until `resets_at`), report its `message`, `resets_at` and `upgrade_url` once and stop that run.
 4. Tell the user the task's name, when it runs, and how to pause or delete it. For a single sale, give its end date and say to delete the task after it, or have the task stop reporting once every lot has ended.
 
 The watch lives only in the user's client. Do not store it anywhere else.
