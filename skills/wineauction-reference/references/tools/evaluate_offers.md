@@ -7,7 +7,7 @@ Judge priced offers the user brings: a retail email, a price list, a restaurant 
 | `offers[]` | 1–100 rows | One wine and its offer per row. |
 | `offers[].offer_type` | retail / restaurant / other | Where the offer comes from; other is priced like retail. |
 | `offers[].raw_wine_name` | text | The wine as written, vintage included. |
-| `offers[].lwin7` | 7 digits | Known LWIN; skips name matching. |
+| `offers[].lwin7` | 7 digits | Known catalog code (a Liv-ex LWIN7, or a WineAuction code starting with 9, which is not an LWIN); skips name matching. |
 | `offers[].vintage` | 1700–2099 | Vintage; when absent, the single year in `raw_wine_name`. |
 | `offers[].price`, `currency` | positive number, 3-letter code; `price` required | The quoted price for `quantity` bottles. A row without a price rejects the whole request, uncharged. |
 | `offers[].quantity` | whole number 1–100,000 | Bottles the price covers. Restaurant rows default to 1; retail and other rows need it, else `unit_price` is `{reason: missing_quantity}`. |
