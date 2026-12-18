@@ -4,10 +4,10 @@ List offers: every offer for one wine (pass `wine_id`) or for a few named wines 
 
 | Input | Type / values | Meaning |
 |---|---|---|
-| `offer_type` | auction / retail / restaurant | Which offers. Required when listing a place alone; with `wine_id` or `wines`, omit it for all types. |
+| `offer_type` | auction / retail / restaurant | Which offers. Required with `merchant_id` alone; `auction_slug` and `house` list auction lots; with `wine_id` or `wines`, omit it for all types. |
 | `wine_id`, `vintage` | UUID, year | Every offer for one wine, from `search_wines`, optionally one vintage. No place needed; sorted by price per bottle, lowest first. |
 | `auction_slug` | text | One auction, from `list_auctions`. |
-| `house` | sothebys / christies / klwines / acker / heritage / spectrum / unicorn / zachys / hdh / brentwood | Every auction of one house. |
+| `house` | sothebys / christies / klwines / acker / heritage / spectrum / unicorn / zachys / hdh / brentwood / winebid / … | Every auction of one house. A house's results read fastest with `status: closed` and `sort: recent`. There is no scope for every sale at once: for live lots across sales, make one call per house. |
 | `merchant_id` | UUID | One store or restaurant, from `list_retail_stores` or `list_restaurants`. |
 | `status` | live (default) / closed / all | Auctions: open, ended or both. |
 | `ending_within_hours` | positive number | Auctions ending within this many hours. |
