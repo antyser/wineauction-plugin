@@ -17,7 +17,7 @@ Offer it at most once per conversation; a watch suggested among the setup skill'
 Only after the user says yes.
 
 1. Confirm in one message: what to watch, how often, and the threshold. Default to once a day, or weekly for a store; never more often than daily unless the account has no monthly limit (`usage.period` is `day`). Use their saved preference note (`get_preference`) for the price range when they give none.
-2. Build one `list_offers` call ([fields](tools/list_offers.md)). It needs a scope: a `wine_id`, a `wines` list (up to 10 `lwin7`s), or one place (`auction_slug` or one `house`, or a `merchant_id` with `offer_type`). Add the user's filters (`region`, `color`, `max_price_usd`, `mixed_lot`).
+2. Build one `list_offers` call ([fields](tools/list_offers.md)). It needs a scope: a `wine_id`, a `wines` list (up to 10 `lwin7`s), one place (`auction_slug` or one `house`, or a `merchant_id` with `offer_type`), or every live auction lot (`offer_type: auction`, `status: live`, no place). Add the user's filters (`region`, `color`, `max_price_usd`, `mixed_lot`).
    - A price threshold ("under $300"): `max_price_usd` and `sort: price_asc`, no discount floor.
    - A deal threshold: `min_discount_pct` (default 20; it matches offers that far below either the retail or the auction reference) with a `discount_vs_retail` or `discount_vs_auction` sort.
    - `limit` 25 is enough for one report.
