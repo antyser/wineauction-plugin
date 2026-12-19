@@ -52,7 +52,7 @@ The signed-in user's own cellar and wishlist. Free (no MCP credits); without a s
 
 ## update_cellar_items
 
-`items[]`, 1–100 of `{id, ...}` with any of `quantity`, `drink` (bottles drunk), `location`, `status` (`in_cellar` / `pending` / `consumed`), `note`, `price_paid`, `currency`, `purchased_at`, `purchased_from`, `lwin7`, `vintage`, `bottle_size_ml`. `lwin7` links the row to that wine; use it only for a wine the user picked. Returns per row `{index, outcome, item?, error?}`, outcome `updated`, `not_found` or `rejected`.
+`items[]`, 1–100 of `{id, ...}` with any of `quantity`, `drink` (bottles drunk), `location`, `status` (`in_cellar` / `pending` / `consumed`), `note`, `price_paid`, `currency`, `purchased_at`, `purchased_from`, `lwin7`, `vintage`, `bottle_size_ml`. `lwin7` links the row to that wine; use it only for a wine the user picked. `clear: ["lwin7"]` unlinks the row when the user says none of the candidates is right; the row keeps their text and is not linked again automatically. Returns per row `{index, outcome, item?, error?}`, outcome `updated`, `not_found` or `rejected`.
 
 ## remove_cellar_items
 
