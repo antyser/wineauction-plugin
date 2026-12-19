@@ -1,0 +1,75 @@
+# Cellar and wishlist tools
+
+The signed-in user's own cellar and wishlist. Free (no MCP credits); without a sign-in every tool returns `AUTH_REQUIRED`. The user sees the same data on wineauction.ai. `lwin7` is the 7-digit code `search_wines` returns; codes starting with 9 are WineAuction's own codes, not Liv-ex LWINs.
+
+## add_cellar_items
+
+| Input | Type / values | Meaning |
+|---|---|---|
+| `items[]` | 1–100 rows (send 25) | One purchase or holding per row. |
+| `items[].name` | text | The wine as the user wrote it, producer included. Needed unless `lwin7` is given. |
+| `items[].lwin7`, `vintage` | 7 digits, year | Known catalog wine and vintage. |
+| `items[].bottle_size_ml` | number, default 750 | 375, 750, 1500, 3000, … |
+| `items[].quantity` | whole number | Bottles in this row. |
+| `items[].location` | text | Where the bottles are, a bin appended as `Location / Bin`. A merchant or auction house holding them counts. |
+| `items[].status` | `in_cellar` (default) / `pending` | `pending`: bought but not delivered yet. |
+| `items[].price_paid`, `currency` | number per bottle, 3-letter code | What the user paid per bottle. |
+| `items[].purchased_at`, `purchased_from` | `YYYY-MM-DD`, text | Date and store or seller. |
+| `items[].note` | text | The user's note. |
+| `items[].external_id` | text | Stable id in the source (Notion page id, CellarTracker iWine and location, row key). A row whose `external_id` already exists is updated, not duplicated. |
+| `items[].hints` | `{producer, region, country, colour}` | Help matching when `name` is short. |
+| `items[].on_duplicate` | `ask` (default) / `add_quantity` / `new_row` | When the wine, vintage, size and location already exist: return `duplicate`, add to its quantity, or save a separate row. |
+
+| Output | Meaning |
+|---|---|
+| `items[].index` | Position of the row in the request. |
+| `items[].outcome` | `saved`, `updated` (matched by `external_id`), `needs_choice`, `unmatched`, `duplicate`, `rejected`. |
+| `items[].item` | The saved row (with its `id`). |
+| `items[].candidates[]` | Only `needs_choice`: `{lwin7, display_name, region, country}`. The row is saved unlinked; ask the user, then call `update_cellar_items` with `lwin7`. |
+| `items[].existing_id`, `existing_quantity` | Only `duplicate`: the row already there. |
+| `items[].error` | Only `rejected`: why. |
+| `summary` | Counts per outcome. |
+
+`needs_choice` and `unmatched` rows are saved. An unmatched row is linked automatically when WineAuction recognises the wine.
+
+## list_cellar
+
+| Input | Type / values | Meaning |
+|---|---|---|
+| `status` | list of `in_cellar` / `pending` / `consumed`, default in_cellar and pending | Which rows. |
+| `location`, `query` | text | Filter by place, or by name. |
+| `match_status` | list | Only rows with these match states, such as `needs_choice` or `unmatched`. |
+| `sort` | `added_desc` / `vintage_asc` / `name` / `location` | Order. |
+| `limit`, `cursor` | ≤100, previous `next_cursor` | Paging. |
+
+| Output | Meaning |
+|---|---|
+| `items[]` | One row: `id`, `source_name` (as imported), display name, `lwin7`, `vintage`, `bottle_size_ml`, `quantity`, `location`, `status`, `note`, `price_paid`, `currency`, `match_status`, `wineapp_wine_url`. |
+| `items[].retail`, `auction` | The reference prices as in [prices.md](../prices.md). |
+| `items[].retail_value_usd`, `auction_value_usd` | Value of the whole row; null with no reference. |
+| `totals` | `rows`, `bottles`, `retail_value_usd`, `auction_value_usd`, `value_complete` (false when some rows have no value), `needs_choice`, `unmatched`. |
+| `next_cursor` | Next page, or null. |
+
+## update_cellar_items
+
+`items[]`, 1–100 of `{id, ...}` with any of `quantity`, `drink` (bottles drunk), `location`, `status` (`in_cellar` / `pending` / `consumed`), `note`, `price_paid`, `currency`, `purchased_at`, `purchased_from`, `lwin7`, `vintage`, `bottle_size_ml`. `lwin7` links the row to that wine; use it only for a wine the user picked. Returns per row `{index, outcome, item?, error?}`, outcome `updated`, `not_found` or `rejected`.
+
+## remove_cellar_items
+
+`ids`: row ids. Returns `{removed, not_found}`. Not reversible; confirm with the user first.
+
+## add_wishlist_items
+
+`items[]`, 1–100 of `{id?, name?, lwin7?, vintage?, bottle_size_ml?, max_price_usd?, note?}`. `max_price_usd` is per 750 ml; the user is emailed when the wine appears or gets cheaper. It is the same list as the bell on wineauction.ai wine pages. Outcomes as in `add_cellar_items`; `duplicate` means already on the wishlist. A row with `id` edits that entry.
+
+## list_wishlist
+
+| Input | Meaning |
+|---|---|
+| `query`, `limit`, `cursor` | Filter by name and page. |
+
+Each item has the wine, its current lowest offer, the discount against the retail reference, the retail reference, the auction median, `max_price_usd`, `note` and alert information. `other_rules` counts alert rules that are not wishlist entries.
+
+## remove_wishlist_items
+
+`ids`: wishlist ids. Returns `{removed, not_found}`.
