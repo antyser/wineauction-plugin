@@ -17,7 +17,7 @@ The signed-in user's own cellar and wishlist. Free (no MCP credits); without a s
 | `items[].purchased_at`, `purchased_from` | `YYYY-MM-DD`, text | Date and store or seller. |
 | `items[].note` | text | The user's note. |
 | `items[].external_id` | text | Stable id in the source (Notion page id, CellarTracker iWine and location, row key). A row whose `external_id` already exists is updated, not duplicated. |
-| `items[].hints` | `{producer, region, country, colour}` | Used only for rows the name alone does not match: the producer's wines are listed first among the candidates, and the region is tried once with the name; a match from the region is kept only when it is unambiguous among that producer's wines. |
+| `items[].hints` | `{producer, region, country, colour}` | Saved on the row. Only `producer` and `region` affect matching, and only for rows the name alone does not match: `producer` moves that producer's wines up the candidates; the first part of `region` is tried once with the name, and that match is kept only when no other wine of the same producer fits the name and region as well. |
 | `items[].on_duplicate` | `ask` (default) / `add_quantity` / `new_row` | When the wine, vintage, size and location already exist: return `duplicate`, add to its quantity, or save a separate row. |
 
 | Output | Meaning |
@@ -25,7 +25,7 @@ The signed-in user's own cellar and wishlist. Free (no MCP credits); without a s
 | `results[].index` | Position of the row in the request. |
 | `results[].outcome` | `saved`, `updated` (matched by `external_id`), `needs_choice`, `unmatched`, `duplicate`, `rejected`. |
 | `results[].item` | The saved row (with its `id`). On `needs_choice` the candidates are in `results[].candidates`, not repeated in `item`. |
-| `results[].candidates[]` | Only `needs_choice`: up to 5 `{lwin7, display_name, region, country}`, wines before spirits and the hinted producer's wines first; none is dropped. The row is saved unlinked; ask the user, then call `update_cellar_items` with `lwin7`. |
+| `results[].candidates[]` | Only `needs_choice`: up to 5 `{lwin7, display_name, region, country}`, with no score cut-off. Wine and fortified wine come before spirits, beer and other products; with `hints.producer`, that producer's wines move up, after any candidate the matcher is confident in. The row is saved unlinked; ask the user, then call `update_cellar_items` with `lwin7`. |
 | `results[].existing_id`, `existing_quantity` | Only `duplicate`: the row already there. |
 | `results[].error` | Only `rejected`: why. |
 | `summary` | Counts per outcome. |
