@@ -22,12 +22,12 @@ The signed-in user's own cellar and wishlist. Free (no MCP credits); without a s
 
 | Output | Meaning |
 |---|---|
-| `items[].index` | Position of the row in the request. |
-| `items[].outcome` | `saved`, `updated` (matched by `external_id`), `needs_choice`, `unmatched`, `duplicate`, `rejected`. |
-| `items[].item` | The saved row (with its `id`). |
-| `items[].candidates[]` | Only `needs_choice`: `{lwin7, display_name, region, country}`. The row is saved unlinked; ask the user, then call `update_cellar_items` with `lwin7`. |
-| `items[].existing_id`, `existing_quantity` | Only `duplicate`: the row already there. |
-| `items[].error` | Only `rejected`: why. |
+| `results[].index` | Position of the row in the request. |
+| `results[].outcome` | `saved`, `updated` (matched by `external_id`), `needs_choice`, `unmatched`, `duplicate`, `rejected`. |
+| `results[].item` | The saved row (with its `id`). |
+| `results[].candidates[]` | Only `needs_choice`: `{lwin7, display_name, region, country}`. The row is saved unlinked; ask the user, then call `update_cellar_items` with `lwin7`. |
+| `results[].existing_id`, `existing_quantity` | Only `duplicate`: the row already there. |
+| `results[].error` | Only `rejected`: why. |
 | `summary` | Counts per outcome. |
 
 `needs_choice` and `unmatched` rows are saved. An unmatched row has no price and is not linked later on its own; sending the same `external_id` again tries the match again, and `update_cellar_items` with `lwin7` links it to the wine the user picked.
@@ -47,12 +47,12 @@ The signed-in user's own cellar and wishlist. Free (no MCP credits); without a s
 | `items[]` | One row: `id`, `source_name` (as imported), display name, `lwin7`, `vintage`, `bottle_size_ml`, `quantity`, `location`, `status`, `note`, `price_paid`, `currency`, `match_status`, `wineapp_wine_url`. |
 | `items[].retail`, `auction` | The reference prices as in [prices.md](../prices.md). |
 | `items[].retail_value_usd`, `auction_value_usd` | Value of the whole row; null with no reference. |
-| `totals` | `rows`, `bottles`, `retail_value_usd`, `auction_value_usd`, `value_complete` (false when some rows have no value), `needs_choice`, `unmatched`. |
+| `totals` | `rows`, `bottles`, `retail_value_usd`, `auction_value_usd`, `retail_priced_rows`, `auction_priced_rows`, `retail_unpriced_rows`, `auction_unpriced_rows` (rows left out of that sum), `value_complete` (false only above 500 different wine and vintage pairs, when the values cover the 500 newest), `paid_usd` (rows paid in USD only), `paid_usd_rows`, `paid_other_currency_rows`, `needs_choice`, `unmatched`. Totals cover every row the filters match, not only the page. |
 | `next_cursor` | Next page, or null. |
 
 ## update_cellar_items
 
-`items[]`, 1–100 of `{id, ...}` with any of `quantity`, `drink` (bottles drunk), `location`, `status` (`in_cellar` / `pending` / `consumed`), `note`, `price_paid`, `currency`, `purchased_at`, `purchased_from`, `lwin7`, `vintage`, `bottle_size_ml`. `lwin7` links the row to that wine; use it only for a wine the user picked. `clear: ["lwin7"]` unlinks the row when the user says none of the candidates is right; the row keeps their text and is not linked again automatically. Returns per row `{index, outcome, item?, error?}`, outcome `updated`, `not_found` or `rejected`.
+`items[]`, 1–100 of `{id, ...}` with any of `quantity`, `drink` (bottles drunk), `location`, `status` (`in_cellar` / `pending` / `consumed`), `note`, `price_paid`, `currency`, `purchased_at`, `purchased_from`, `lwin7`, `vintage`, `bottle_size_ml`. `lwin7` links the row to that wine; use it only for a wine the user picked. `clear: ["lwin7"]` unlinks the row when the user says none of the candidates is right; the row keeps their text and is not linked again automatically. Returns `results[]`, per row `{index, outcome, item?, error?}`, outcome `updated`, `not_found` or `rejected`.
 
 ## remove_cellar_items
 
@@ -60,7 +60,7 @@ The signed-in user's own cellar and wishlist. Free (no MCP credits); without a s
 
 ## add_wishlist_items
 
-`items[]`, 1–100 of `{id?, name?, lwin7?, vintage?, bottle_size_ml?, max_price_usd?, note?}`. `max_price_usd` is per 750 ml; the user is emailed when the wine appears or gets cheaper. It is the same list as the bell on wineauction.ai wine pages. Outcomes as in `add_cellar_items`; `duplicate` means already on the wishlist. A row with `id` edits that entry.
+`items[]`, 1–100 of `{id?, name?, lwin7?, vintage?, bottle_size_ml?, max_price_usd?, note?}`. `max_price_usd` is per 750 ml; the user is emailed when the wine appears or gets cheaper. It is the same list as the bell on wineauction.ai wine pages. Returns `results[]` and `summary` with outcomes as in `add_cellar_items`; `duplicate` means already on the wishlist. A row with `id` edits that entry.
 
 ## list_wishlist
 
