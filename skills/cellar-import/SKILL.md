@@ -25,7 +25,7 @@ Fields and outcomes of the seven tools are in [cellar.md](../wineauction-referen
 3. **Send 25 rows per `add_cellar_items` call**, one call after another. Several source rows that are the same wine, vintage, size and location but different purchases → `on_duplicate: "new_row"`. When the user is adding bottles of something they already have, ask whether to add to the quantity (`add_quantity`) or keep a separate row (`new_row`); with neither, the default `ask` returns `duplicate`.
 4. **Report** after the last batch: rows saved, updated, needing a choice, not recognised, duplicates and rejected, and check that they add up to the rows read. Say what was rejected and why.
    - `needs_choice`: the row is saved but not linked to a wine. Show the candidates as a short numbered list per wine (name, region) and ask which one. Apply each answer with `update_cellar_items` `{id, lwin7}`. Never pick for the user, not even when one candidate looks obvious.
-   - `unmatched`: already saved. Tell the user the rows are kept and are linked automatically when WineAuction recognises the wine; do not retry or rename them.
+   - `unmatched`: already saved. Tell the user the rows are kept with their own text and have no price. They are not linked later on their own: importing the same `external_id` again tries the match again, or link one with `update_cellar_items` `{id, lwin7}` when the user names the wine from `search_wines`. Do not rename rows to force a match.
    - `duplicate`: show the existing row (`existing_id`, `existing_quantity`) and ask what to do.
 5. Offer a valuation of the saved cellar with the cellar-valuation skill.
 

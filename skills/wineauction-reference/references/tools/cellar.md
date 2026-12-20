@@ -30,7 +30,7 @@ The signed-in user's own cellar and wishlist. Free (no MCP credits); without a s
 | `items[].error` | Only `rejected`: why. |
 | `summary` | Counts per outcome. |
 
-`needs_choice` and `unmatched` rows are saved. An unmatched row is linked automatically when WineAuction recognises the wine.
+`needs_choice` and `unmatched` rows are saved. An unmatched row has no price and is not linked later on its own; sending the same `external_id` again tries the match again, and `update_cellar_items` with `lwin7` links it to the wine the user picked.
 
 ## list_cellar
 
