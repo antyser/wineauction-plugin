@@ -18,7 +18,12 @@ OVERLAY = "openai/"
 REFERENCE_SKILL = "skills/wineauction-reference/"
 REFERENCE_LINK = "../wineauction-reference/"
 SHARED_LINK = "../../shared/"
-DROPPED_SKILLS = ("skills/auction-lots/", "skills/setup/")
+DROPPED_SKILLS = (
+    "skills/auction-lots/",
+    "skills/setup/",
+    "skills/cellar-import/",
+    "skills/wineauction-reference/references/tools/cellar.md",
+)
 SHIPPED = ("plugin.json", "mcp.json", "LICENSE", "README.md", "assets/", "skills/", "shared/")
 APP_NAME = "app-6a3f607100d48191814734d4a44e75c0"
 MARKDOWN_LINK = re.compile(r"\]\(([^)\s]+)\)")

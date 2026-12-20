@@ -1,0 +1,11 @@
+interface:
+  display_name: "Cellar and wishlist"
+  short_description: "Import and track your cellar and wishlist"
+  default_prompt: "Import my cellar spreadsheet into WineAuction."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "wineauction"
+      description: "WineAuction wine catalog, your cellar and your wishlist"
+      transport: "streamable_http"
+      url: "https://wineauction.ai/api/mcp"

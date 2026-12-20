@@ -190,6 +190,21 @@
       "case": "casual-quoted-price-gift-expensive",
       "prompt": "Vega Sicilia Unico 2005 for $450, is it expensive?",
       "expected_skill": "merchant-offer-check"
+    },
+    {
+      "case": "cellar-import-notion",
+      "prompt": "Import my wine inventory from my Notion database into my cellar",
+      "expected_skill": "cellar-import"
+    },
+    {
+      "case": "cellar-import-purchase-location",
+      "prompt": "I bought 6 bottles of Ridge Monte Bello 2016, put them in the garage",
+      "expected_skill": "cellar-import"
+    },
+    {
+      "case": "cellar-import-wishlist",
+      "prompt": "Add 2015 Roulot Meursault Perrières to my wishlist, alert me under $250",
+      "expected_skill": "cellar-import"
     }
   ],
   "negative": [
@@ -221,6 +236,11 @@
     {
       "case": "unrelated-price",
       "prompt": "how much does an iPhone 16 cost",
+      "expected_skill": null
+    },
+    {
+      "case": "cellar-temperature",
+      "prompt": "What temperature should I keep my wine cellar at?",
       "expected_skill": null
     }
   ]
