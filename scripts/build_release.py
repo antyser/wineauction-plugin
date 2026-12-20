@@ -19,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = "wineauction-plugin/"
-VERSION = "1.4.5"
+VERSION = "1.5.1"
 MCP_URL = "https://wineauction.ai/api/mcp"
 FIXTURE_ATTACHMENT = (
     "https://github.com/antyser/wineauction-plugin/releases/download/"
@@ -42,6 +42,7 @@ TASK_SKILLS = {
     "cellar-valuation",
     "setup",
     "wine-preferences",
+    "cellar-import",
 }
 ROW = re.compile(r"^.+ — \d+ ml × \d+ — \$[\d,]+(?:\.\d{2})?$")
 
@@ -196,7 +197,7 @@ def check_trigger_cases(files: dict[str, bytes]) -> None:
     cases = read_json(files, "review/trigger-cases.json")
     positive = cases.get("positive", [])
     negative = cases.get("negative", [])
-    require(len(positive) == 38 and len(negative) == 6, "trigger matrix must contain 38 positive and six negative cases")
+    require(len(positive) == 41 and len(negative) == 7, "trigger matrix must contain 41 positive and seven negative cases")
     require({case.get("expected_skill") for case in positive} == TASK_SKILLS, "trigger matrix must cover every task skill")
     require(all(case.get("prompt") and case.get("expected_skill") in TASK_SKILLS for case in positive), "positive trigger cases need prompts and expected skills")
     require(all(case.get("prompt") and case.get("expected_skill") is None for case in negative), "negative trigger cases need prompts and a null expected skill")
@@ -234,6 +235,9 @@ def check_archive(archive_path: Path, revision: str) -> None:
         "skills/setup/agents/openai.yaml",
         "skills/wine-preferences/SKILL.md",
         "skills/wine-preferences/agents/openai.yaml",
+        "skills/cellar-import/SKILL.md",
+        "skills/cellar-import/agents/openai.yaml",
+        "skills/wineauction-reference/references/tools/cellar.md",
         "skills/wineauction-reference/references/tools/preference.md",
         "skills/wineauction-reference/SKILL.md",
         "skills/wineauction-reference/agents/openai.yaml",
