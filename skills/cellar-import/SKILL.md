@@ -21,6 +21,7 @@ Fields and outcomes of the seven tools are in [cellar.md](../wineauction-referen
    - price per bottle → `price_paid` with `currency`; if the source gives a total for several bottles, divide it. Purchase date → `purchased_at` as `YYYY-MM-DD`; store or seller → `purchased_from`; notes → `note`.
    - a stable source id → `external_id`: the Notion page id, CellarTracker `iWine` plus location, or the spreadsheet's own row key. It makes a second import update rows instead of duplicating them.
    - A merchant or auction house holding the bottles (klwines, Acker, Spectrum, WineBank) is still a `location`. If the source says they are not delivered yet, set `status: "pending"`.
+   - Rows the source marks as drunk or consumed, or with 0 bottles left, go in the same calls with `quantity: 0`; leave `status` out.
    - Do not invent a vintage, price or date. Leave out what the source does not give.
 3. **Send 25 rows per `add_cellar_items` call**, one call after another. Several source rows that are the same wine, vintage, size and location but different purchases → `on_duplicate: "new_row"`. When the user is adding bottles of something they already have, ask whether to add to the quantity (`add_quantity`) or keep a separate row (`new_row`); with neither, the default `ask` returns `duplicate`.
 4. **Report** after the last batch: rows saved, updated, needing a choice, not recognised, duplicates and rejected, and check that they add up to the rows read. Say what was rejected and why.
