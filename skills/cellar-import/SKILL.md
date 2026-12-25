@@ -41,7 +41,7 @@ Find the row id with `list_cellar` and a `query`; if more than one row matches, 
 
 ## Wishlist
 
-`add_wishlist_items` takes the same wine fields plus an optional `max_price_usd` (per 750 ml) and `note`. It is the same list as the bell on wineauction.ai wine pages, and the user gets email alerts when a wine appears or gets cheaper. Handle `needs_choice` as above. `list_wishlist` shows each wine with its current lowest offer and discount; `remove_wishlist_items` removes entries.
+`add_wishlist_items` takes the same wine fields plus an optional `max_price_usd` (per 750 ml) and `note`. It is the same list as the bell on wineauction.ai wine pages, and the user gets email alerts when a wine appears or gets cheaper. Handle `needs_choice` as above. It also takes wider alerts (a producer, region or search text, with conditions such as minimum discount or auction houses), auction lots to save (`offer_id` from `list_offers`), and `alerts: "off"` to pause an entry; see [the tool reference](../wineauction-reference/references/tools/cellar.md). `list_wishlist` shows each wine with its current lowest offer and discount, wider alerts and saved lots; with an entry's `id` it lists the offers matching it now. `remove_wishlist_items` removes entries and saved lots.
 
 "I bought it" → `add_cellar_items` with the details the user gave, then offer `remove_wishlist_items` for that entry.
 

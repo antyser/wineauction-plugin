@@ -60,16 +60,27 @@ The signed-in user's own cellar and wishlist. Free (no MCP credits); without a s
 
 ## add_wishlist_items
 
-`items[]`, 1–100 of `{id?, name?, lwin7?, vintage?, bottle_size_ml?, max_price_usd?, note?}`. `max_price_usd` is per 750 ml; the user is emailed when the wine appears or gets cheaper. It is the same list as the bell on wineauction.ai wine pages. Returns `results[]` and `summary` with outcomes as in `add_cellar_items`; `duplicate` means already on the wishlist. A row with `id` edits that entry.
+`items[]`, 1–100 rows. A row is one of:
+
+| Row | Fields |
+|---|---|
+| A wine | `name` or `lwin7`, `vintage?` |
+| A wider alert (no single wine) | one of `producer`, `region` (+ `appellation?`), `query` (free text); or only `vintage` / `vintage_min` / `vintage_max` |
+| An auction lot to save | `offer_id` of an auction offer from `list_offers`, `max_bid?`, `remind_minutes_before?` (1–1440), `note?` |
+
+Wine and wider rows also take conditions: `vintage_min`, `vintage_max`, `max_price_usd` (per 750 ml), `min_discount_pct`, `bottle_size_ml`, `color` (`red`, `white`, `rose`, `sparkling`), `classification`, `houses` (house slugs as in `list_offers`), `cadence` (`instant`, `daily`, `weekly`), `alerts` (`on` / `off`), `note`. A row with `id` changes that entry: `alerts`, `cadence`, conditions, `note`, or `lwin7` for a wine; `alerts`, `max_bid`, `remind_minutes_before`, `note` for a saved lot. What a wider alert watches can't change: remove it and add a new row.
+
+Wine rows email the user when the wine appears or gets cheaper. Wider alerts send no email; their matches show on wineauction.ai and in `list_wishlist` with `id`. It is the same list as the bell on wineauction.ai wine pages and the Saved lots tab. Returns `results[]` and `summary` with outcomes as in `add_cellar_items` (a saved lot comes back in `lot`); `duplicate` means already on the wishlist.
 
 ## list_wishlist
 
 | Input | Meaning |
 |---|---|
-| `query`, `limit`, `cursor` | Filter by name and page. |
+| `query`, `limit`, `cursor` | Filter by name, note, producer or region, and page. |
+| `id` | Instead list the offers that match that alert now, new ones first (`new`, `new_count`). Doesn't clear the "new" mark on wineauction.ai. |
 
-Each item has the wine, its current lowest offer, the discount against the retail reference, the retail reference, the auction median, `max_price_usd`, `note` and alert information. `other_rules` counts alert rules that are not wishlist entries.
+`items` holds wines (current lowest offer, discount against the retail reference, retail reference, auction median) and wider alerts (`kind` producer, region, query or vintage), each with its conditions, `alerts` and `cadence`. `lots` (first page only, up to `limit`; `more_lots` counts the rest) holds saved auction lots with house, price, end time, `max_bid` and reminder.
 
 ## remove_wishlist_items
 
-`ids`: wishlist ids. Returns `{removed, not_found}`.
+`ids`: wishlist ids or saved-lot ids. Returns `{removed, not_found}`.
