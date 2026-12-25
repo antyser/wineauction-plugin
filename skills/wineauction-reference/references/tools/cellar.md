@@ -30,7 +30,7 @@ The signed-in user's own cellar and wishlist. Free (no MCP credits); without a s
 | `results[].error` | Only `rejected`: why. |
 | `summary` | Counts per outcome. |
 
-`needs_choice` and `unmatched` rows are saved. An unmatched row has no price and is not linked later on its own; sending the same `external_id` again tries the match again, and `update_cellar_items` with `lwin7` links it to the wine the user picked.
+`needs_choice` and `unmatched` rows are saved. Candidates come best first. An unmatched row has no price until it is linked; Search tries every unlinked row again each day and links it when it is sure (never a row the user confirmed or unlinked). `update_cellar_items` with `lwin7` links a row to the wine the user picked.
 
 ## list_cellar
 
