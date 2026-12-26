@@ -15,7 +15,7 @@ Fields and outcomes of the seven tools are in [cellar.md](../wineauction-referen
 
 1. **Read the source** with whatever you have. Notion connector: find the database, query it and read every row, following pagination to the end. Spreadsheet or CSV: parse the columns. CellarTracker CSV: `iWine, Wine, Vintage, Size, Quantity, Location, Bin, Price, Note…`. Photo or receipt: read each label. Count the rows before sending, so you can check the totals at the end.
 2. **Map each row** to an item:
-   - wine name → `name`, the user's text as-is, with the producer in front when it is a separate column; vintage → `vintage`; producer, region, country, type or colour columns → `hints`.
+   - wine name → `name` in standard form: producer, wine or cuvée, then appellation or vineyard. Expand abbreviations, fix spelling, drop words that are not the wine, keep words like "mixed lot"; never add a producer, cuvée or vineyard the source lacks. When `name` differs from the user's text, send that text as `original_name`; vintage → `vintage`; producer, region, country, type or colour columns → `hints`.
    - size → `bottle_size_ml` (375, 750, 1500, 3000, …; "Magnum" = 1500, "Half" = 375). Leave it out for 750.
    - `quantity` (bottles). Location → `location`, with the bin appended as `Location / Bin`.
    - price per bottle → `price_paid` with `currency`; if the source gives a total for several bottles, divide it. Purchase date → `purchased_at` as `YYYY-MM-DD`; store or seller → `purchased_from`; notes → `note`.
