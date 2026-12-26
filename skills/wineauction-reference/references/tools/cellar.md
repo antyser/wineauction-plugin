@@ -23,14 +23,14 @@ The signed-in user's own cellar and wishlist. Free (no MCP credits); without a s
 | Output | Meaning |
 |---|---|
 | `results[].index` | Position of the row in the request. |
-| `results[].outcome` | `saved`, `updated` (matched by `external_id`), `needs_choice`, `unmatched`, `duplicate`, `rejected`. |
-| `results[].item` | The saved row (with its `id`). On `needs_choice` the candidates are in `results[].candidates`, not repeated in `item`. |
-| `results[].candidates[]` | Only `needs_choice`: up to 5 `{lwin7, display_name, region, country}`, with no score cut-off. Wine and fortified wine come before spirits, beer and other products; with `hints.producer`, that producer's wines move up, after any candidate the matcher is confident in. The row is saved unlinked; ask the user, then call `update_cellar_items` with `lwin7`. |
+| `results[].outcome` | `saved`, `updated` (matched by `external_id`), `unmatched` (saved without a wine), `duplicate`, `rejected`. |
+| `results[].item` | The saved row (with its `id`). Its candidates are in `results[].candidates`, not repeated in `item`. |
+| `results[].candidates[]` | For a row saved without a wine, when there are any: up to 5 `{lwin7, display_name, region, country, colour, producer_written, unwritten_words}`, with no score cut-off. `producer_written`: the producer is in the user's text. `unwritten_words`: words of the wine's name the user did not write. |
 | `results[].existing_id`, `existing_quantity` | Only `duplicate`: the row already there. |
 | `results[].error` | Only `rejected`: why. |
 | `summary` | Counts per outcome. |
 
-`needs_choice` and `unmatched` rows are saved. An unmatched row has no price and is not linked later on its own; sending the same `external_id` again tries the match again, and `update_cellar_items` with `lwin7` links it to the wine the user picked.
+A row with `lwin7` is recognised; one without has only the name the user wrote and no price. Nothing re-matches it on its own: rename it with `name` or pick a wine with `lwin7` (`update_cellar_items`), or send the same `external_id` again.
 
 ## list_cellar
 
@@ -38,21 +38,21 @@ The signed-in user's own cellar and wishlist. Free (no MCP credits); without a s
 |---|---|---|
 | `status` | list of `in_cellar` / `pending` / `consumed`, default in_cellar and pending | Which rows. |
 | `location`, `query` | text | Filter by place, or by name. |
-| `match_status` | list | Only rows with these match states, such as `needs_choice` or `unmatched`. |
+| `without_wine` | boolean, default false | Only rows with no wine yet. |
 | `sort` | `added_desc` / `vintage_asc` / `name` / `location` | Order. |
 | `limit`, `cursor` | ≤100, previous `next_cursor` | Paging. |
 
 | Output | Meaning |
 |---|---|
-| `items[]` | One row: `id`, `source_name` (as imported), display name, `lwin7`, `vintage`, `bottle_size_ml`, `quantity`, `location`, `status`, `note`, `price_paid`, `currency`, `match_status`, `wineapp_wine_url`. |
+| `items[]` | One row: `id`, `source_name` (as imported, or as renamed), display name, `lwin7`, `vintage`, `bottle_size_ml`, `quantity`, `location`, `status`, `note`, `price_paid`, `currency`, `match_candidates` (rows without a wine, when there are any), `wineapp_wine_url`. |
 | `items[].retail`, `auction` | The reference prices as in [prices.md](../prices.md). |
 | `items[].retail_value_usd`, `auction_value_usd` | Value of the whole row; null with no reference. |
-| `totals` | `rows`, `bottles`, `retail_value_usd`, `auction_value_usd`, `retail_priced_rows`, `auction_priced_rows`, `retail_unpriced_rows`, `auction_unpriced_rows` (rows left out of that sum), `value_complete` (false only above 500 different wine and vintage pairs, when the values cover the 500 newest), `paid_usd` (rows paid in USD only), `paid_usd_rows`, `paid_other_currency_rows`, `needs_choice`, `unmatched`. Totals cover every row the filters match, not only the page. |
+| `totals` | `rows`, `bottles`, `retail_value_usd`, `auction_value_usd`, `retail_priced_rows`, `auction_priced_rows`, `retail_unpriced_rows`, `auction_unpriced_rows` (rows left out of that sum), `value_complete` (false only above 500 different wine and vintage pairs, when the values cover the 500 newest), `paid_usd` (rows paid in USD only), `paid_usd_rows`, `paid_other_currency_rows`, `unmatched` (rows without a wine). Totals cover every row the filters match, not only the page. |
 | `next_cursor` | Next page, or null. |
 
 ## update_cellar_items
 
-`items[]`, 1–100 of `{id, ...}` with any of `quantity`, `drink` (bottles drunk), `location`, `status` (`in_cellar` / `pending` / `consumed`), `note`, `price_paid`, `currency`, `purchased_at`, `purchased_from`, `lwin7`, `vintage`, `bottle_size_ml`. `lwin7` links the row to that wine; use it only for a wine the user picked. `clear: ["lwin7"]` unlinks the row when the user says none of the candidates is right; the row keeps their text and is not linked again automatically. Returns `results[]`, per row `{index, outcome, item?, error?}`, outcome `updated`, `not_found` or `rejected`.
+`items[]`, 1–100 of `{id, ...}` with any of `quantity`, `drink` (bottles drunk), `location`, `status` (`in_cellar` / `pending` / `consumed`), `note`, `price_paid`, `currency`, `purchased_at`, `purchased_from`, `lwin7`, `picked_by`, `name`, `vintage`, `bottle_size_ml`. `lwin7` links the row to that wine; add `picked_by: "agent"` when you chose the candidate yourself, and leave it out when the user did. `name` (only rows without a wine, not with `lwin7`) replaces the row's name with a fuller one from the user or their source and searches it again like an import; a vintage in the name is kept when the row has none. `clear: ["lwin7"]` unlinks the row when the user says none of the candidates is right; the row keeps their text and is not linked again automatically. Returns `results[]`, per row `{index, outcome, item?, candidates?, error?}`, outcome `updated`, `not_found` or `rejected`; a row with candidates has them in `candidates`, as in `add_cellar_items`.
 
 ## remove_cellar_items
 

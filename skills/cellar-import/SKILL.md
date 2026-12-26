@@ -24,9 +24,12 @@ Fields and outcomes of the seven tools are in [cellar.md](../wineauction-referen
    - Rows the source marks as drunk or consumed, or with 0 bottles left, go in the same calls with `quantity: 0`; leave `status` out.
    - Do not invent a vintage, price or date. Leave out what the source does not give.
 3. **Send 25 rows per `add_cellar_items` call**, one call after another. Several source rows that are the same wine, vintage, size and location but different purchases → `on_duplicate: "new_row"`. When the user is adding bottles of something they already have, ask whether to add to the quantity (`add_quantity`) or keep a separate row (`new_row`); with neither, the default `ask` returns `duplicate`.
-4. **Report** after the last batch: rows saved, updated, needing a choice, not recognised, duplicates and rejected, and check that they add up to the rows read. Say what was rejected and why.
-   - `needs_choice`: the row is saved but not linked to a wine. Show the candidates as a short numbered list per wine (name, region) and ask which one. Apply each answer with `update_cellar_items` `{id, lwin7}`. Never pick for the user, not even when one candidate looks obvious.
-   - `unmatched`: already saved. Tell the user the rows are kept with their own text and have no price. They are not linked later on their own: importing the same `external_id` again tries the match again, or link one with `update_cellar_items` `{id, lwin7}` when the user names the wine from `search_wines`. Do not rename rows to force a match.
+4. **Report** after the last batch: rows saved, updated, saved without a wine (`unmatched`), duplicates and rejected, and check that they add up to the rows read. Say what was rejected and why.
+   - A row without `lwin7` has only the name the user wrote. Before reporting, settle those yourself with `update_cellar_items`:
+     - Send `{id, lwin7, picked_by: "agent"}` only when one candidate is the wine the user wrote. Never when `producer_written` is false or the colour differs; with `unwritten_words`, only when each is a spelling or naming variant of something the user wrote. Never pick for a mixed lot or a row of several wines.
+     - Otherwise, when the user's source says more (another column, a note, the receipt), send `{id, name}` with the fuller name and check the new reply. Never invent words.
+   - Then ask the user once about the rows still open, in one numbered list: lead with the first candidate ("Is it X?"), or say what the name lacks.
+   - Tell the user that rows without a wine are kept, with no price, and can be renamed or given a candidate to match them. Nothing re-matches them on its own.
    - `duplicate`: show the existing row (`existing_id`, `existing_quantity`) and ask what to do.
 5. Offer a valuation of the saved cellar with the cellar-valuation skill.
 
@@ -37,11 +40,11 @@ Find the row id with `list_cellar` and a `query`; if more than one row matches, 
 - **Drank a bottle**: `update_cellar_items` `{id, drink: 1}`. `drink` is the number of bottles drunk.
 - **Moved bottles**: update `location`. **Arrived**: `status: "in_cellar"`. **Fix a field**: update it.
 - **Mistake or sold**: `remove_cellar_items` after the user confirms; it cannot be undone.
-- **What's in my cellar**: `list_cellar` (sort and filter as asked), 100 rows per page, following `next_cursor`. Give the totals and the rows grouped as the user asked; mention `needs_choice` and `unmatched` counts if above zero.
+- **What's in my cellar**: `list_cellar` (sort and filter as asked), 100 rows per page, following `next_cursor`. Give the totals and the rows grouped as the user asked; mention how many rows have no wine (`totals.unmatched`) if above zero; `without_wine: true` lists them.
 
 ## Wishlist
 
-`add_wishlist_items` takes the same wine fields plus an optional `max_price_usd` (per 750 ml) and `note`. It is the same list as the bell on wineauction.ai wine pages, and the user gets email alerts when a wine appears or gets cheaper. Handle `needs_choice` as above. It also takes wider alerts (a producer, region or search text, with conditions such as minimum discount or auction houses), auction lots to save (`offer_id` from `list_offers`), and `alerts: "off"` to pause an entry; see [the tool reference](../wineauction-reference/references/tools/cellar.md). `list_wishlist` shows each wine with its current lowest offer and discount, wider alerts and saved lots; with an entry's `id` it lists the offers matching it now. `remove_wishlist_items` removes entries and saved lots.
+`add_wishlist_items` takes the same wine fields plus an optional `max_price_usd` (per 750 ml) and `note`. It is the same list as the bell on wineauction.ai wine pages, and the user gets email alerts when a wine appears or gets cheaper. When a row comes back with `candidates`, ask the user which wine it is and send `{id, lwin7}` with `add_wishlist_items`. It also takes wider alerts (a producer, region or search text, with conditions such as minimum discount or auction houses), auction lots to save (`offer_id` from `list_offers`), and `alerts: "off"` to pause an entry; see [the tool reference](../wineauction-reference/references/tools/cellar.md). `list_wishlist` shows each wine with its current lowest offer and discount, wider alerts and saved lots; with an entry's `id` it lists the offers matching it now. `remove_wishlist_items` removes entries and saved lots.
 
 "I bought it" → `add_cellar_items` with the details the user gave, then offer `remove_wishlist_items` for that entry.
 
