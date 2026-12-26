@@ -20,4 +20,4 @@ The task skills link here for the parts they share. Read only the file a task sk
 
 The renderer is [scripts/render.py](scripts/render.py); it reads its template from `assets/report.html`.
 
-The tools cannot bid, buy, check out, list or contact a seller. The only things they write are the user's own preference note (`save_preference`) and their cellar and wishlist.
+The tools cannot bid, buy, check out, list or contact a seller. The only things they write are the user's own settings (`save_preference`), cellar, wishlist and tasting notes.
