@@ -25,8 +25,12 @@ Fields and outcomes of the seven tools are in [cellar.md](../wineauction-referen
    - Do not invent a vintage, price or date. Leave out what the source does not give.
 3. **Send 25 rows per `add_cellar_items` call**, one call after another. Several source rows that are the same wine, vintage, size and location but different purchases → `on_duplicate: "new_row"`. When the user is adding bottles of something they already have, ask whether to add to the quantity (`add_quantity`) or keep a separate row (`new_row`); with neither, the default `ask` returns `duplicate`.
 4. **Report** after the last batch: rows saved, updated, needing a choice, not recognised, duplicates and rejected, and check that they add up to the rows read. Say what was rejected and why.
-   - `needs_choice`: the row is saved but not linked to a wine. Show the candidates as a short numbered list per wine (name, region) and ask which one. Apply each answer with `update_cellar_items` `{id, lwin7}`. Never pick for the user, not even when one candidate looks obvious.
-   - `unmatched`: already saved. Tell the user the rows are kept with their own text and have no price. They are not linked later on their own: importing the same `external_id` again tries the match again, or link one with `update_cellar_items` `{id, lwin7}` when the user names the wine from `search_wines`. Do not rename rows to force a match.
+   - Before reporting, settle `needs_choice` and `unmatched` rows yourself with `update_cellar_items`:
+     - When one candidate is the wine the user wrote (same producer and cuvée, vineyard or appellation, allowing spelling, translation and naming variants), send `{id, lwin7}`. Not when the candidate names a cuvée or bottling the user did not write and another candidate fits as well. A mixed lot or a row of several wines is not one wine: leave it.
+     - When the name lacks the producer or cuvée and the user's source has it (another column, a note, the receipt), send `{id, name}` with the fuller name. The row is searched again; the reply has its new match or `candidates`, so check again.
+     - Never add words the source does not have.
+   - Then ask the user once about the rows still open, in one numbered list: lead with the first candidate ("Is it X?"), or say what the name lacks (producer, cuvée). Apply each answer with `{id, lwin7}` or `{id, name}`.
+   - `unmatched` rows stay saved with the user's own text and have no price until linked; importing the same `external_id` again tries the match again.
    - `duplicate`: show the existing row (`existing_id`, `existing_quantity`) and ask what to do.
 5. Offer a valuation of the saved cellar with the cellar-valuation skill.
 
