@@ -23,13 +23,16 @@ The signed-in user's own cellar and wishlist. Free (no MCP credits); without a s
 
 | Output | Meaning |
 |---|---|
+| `summary` | Counts per outcome. Comes first. |
+| `next_step` | Only when rows were saved without a wine: how many, and what to do next (pick a candidate or rename the row with `update_cellar_items`). |
+| `results[]` | One per row, the rows saved without a wine first, then the rest. |
 | `results[].index` | Position of the row in the request. |
 | `results[].outcome` | `saved`, `updated` (matched by `external_id`), `unmatched` (saved without a wine), `duplicate`, `rejected`. |
-| `results[].item` | The saved row (with its `id`). Its candidates are in `results[].candidates`, not repeated in `item`. |
-| `results[].candidates[]` | For a row saved without a wine, when there are any: up to 5 `{lwin7, display_name, region, country, colour, producer_written, unwritten_words}`, with no score cut-off. `producer_written`: the producer is in the row's name or `original_name`. `unwritten_words`: words of the wine's name in neither. |
+| `results[].item` | The saved row, short: `id`, `source_name`, `original_name` (when kept), `vintage`, `quantity`, `bottle_size_ml`, `location`, `status`, and `lwin7` + `display_name` once it has a wine. `list_cellar` has every field. |
+| `results[].candidates[]` | For a row saved without a wine, when there are any: up to 3 `{lwin7, display_name, colour, producer_written, unwritten_words}`, best first, with no score cut-off. `producer_written`: the producer is in the row's name or `original_name`. `unwritten_words`: words of the wine's name in neither. |
+| `results[].same_candidates_as` | In place of `candidates` when an earlier row with the same name and vintage got the same ones: that row's `index`. |
 | `results[].existing_id`, `existing_quantity` | Only `duplicate`: the row already there. |
 | `results[].error` | Only `rejected`: why. |
-| `summary` | Counts per outcome. |
 
 A row with `lwin7` is recognised; one without has only the name the user wrote and no price. Nothing re-matches it on its own: rename it with `name` or pick a wine with `lwin7` (`update_cellar_items`), or send the same `external_id` again.
 
@@ -53,7 +56,7 @@ A row with `lwin7` is recognised; one without has only the name the user wrote a
 
 ## update_cellar_items
 
-`items[]`, 1–100 of `{id, ...}` with any of `quantity`, `drink` (bottles drunk), `location`, `status` (`in_cellar` / `pending` / `consumed`), `note`, `price_paid`, `currency`, `purchased_at`, `purchased_from`, `lwin7`, `picked_by`, `name`, `vintage`, `bottle_size_ml`. `lwin7` links the row to that wine; add `picked_by: "agent"` when you chose the candidate yourself, and leave it out when the user did. `name` (only rows without a wine, not with `lwin7`) replaces the row's name with a fuller one from the user or their source and searches it again like an import; a vintage in the name is kept when the row has none, and the first rename keeps the previous name as `original_name`. `clear: ["lwin7"]` unlinks the row when the user says none of the candidates is right; the row keeps their text and is not linked again automatically. Returns `results[]`, per row `{index, outcome, item?, candidates?, error?}`, outcome `updated`, `not_found` or `rejected`; a row with candidates has them in `candidates`, as in `add_cellar_items`.
+`items[]`, 1–100 of `{id, ...}` with any of `quantity`, `drink` (bottles drunk), `location`, `status` (`in_cellar` / `pending` / `consumed`), `note`, `price_paid`, `currency`, `purchased_at`, `purchased_from`, `lwin7`, `picked_by`, `name`, `vintage`, `bottle_size_ml`. `lwin7` links the row to that wine; add `picked_by: "agent"` when you chose the candidate yourself, and leave it out when the user did. `name` (only rows without a wine, not with `lwin7`) replaces the row's name with a fuller one from the user or their source and searches it again like an import; a vintage in the name is kept when the row has none, and the first rename keeps the previous name as `original_name`. `clear: ["lwin7"]` unlinks the row when the user says none of the candidates is right; the row keeps their text and is not linked again automatically. Returns `results[]`, per row `{index, outcome, item?, candidates?, error?}`, outcome `updated`, `not_found` or `rejected`; a row with candidates has up to 3 in `candidates`, as in `add_cellar_items`.
 
 ## remove_cellar_items
 
@@ -71,7 +74,7 @@ A row with `lwin7` is recognised; one without has only the name the user wrote a
 
 Wine and wider rows also take conditions: `vintage_min`, `vintage_max`, `max_price_usd` (per 750 ml), `min_discount_pct`, `bottle_size_ml`, `color` (`red`, `white`, `rose`, `sparkling`), `classification`, `houses` (house slugs as in `list_offers`), `cadence` (`instant`, `daily`, `weekly`), `alerts` (`on` / `off`), `note`. A row with `id` changes that entry: `alerts`, `cadence`, conditions, `note`, or `lwin7` for a wine; `alerts`, `max_bid`, `remind_minutes_before`, `note` for a saved lot. What a wider alert watches can't change: remove it and add a new row.
 
-Wine rows email the user when the wine appears or gets cheaper. Wider alerts send no email; their matches show on wineauction.ai and in `list_wishlist` with `id`. It is the same list as the bell on wineauction.ai wine pages and the Saved lots tab. Returns `results[]` and `summary` with outcomes as in `add_cellar_items` (a saved lot comes back in `lot`); `duplicate` means already on the wishlist.
+Wine rows email the user when the wine appears or gets cheaper. Wider alerts send no email; their matches show on wineauction.ai and in `list_wishlist` with `id`. It is the same list as the bell on wineauction.ai wine pages and the Saved lots tab. Returns `summary`, then `next_step` when some rows have candidates (ask the user which wine, then send `{id, lwin7}`), then `results[]` with those rows first; outcomes as in `add_cellar_items` (a saved lot comes back in `lot`); `duplicate` means already on the wishlist.
 
 ## list_wishlist
 
