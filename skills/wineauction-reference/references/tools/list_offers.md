@@ -47,7 +47,7 @@ The rows in `list_offers.offers[]` and in `search_wines` `best_offers[]`. Inside
 | `bottles`, `bottle_size_ml` | Bottle count and size in ml. |
 | `price`, `currency` | The seller's price and currency. For an auction it covers the whole lot: current bid, else opening bid, else the hammer price once closed; premium excluded. |
 | `price_per_bottle_usd` | Per 750 ml in USD, premium included; null for a mixed lot. |
-| `discount_vs_retail_pct`, `discount_vs_auction_pct` | Discount of the per-bottle price against each view. Null when either side is missing, or when a live lot's bid is not yet a real price (under 30% of the low estimate, or an unbid lot more than 75% below its reference). |
+| `discount_vs_retail_pct`, `discount_vs_auction_pct` | Discount of the per-bottle price against each view. Null when either side is missing, or when a live lot's bid is not yet a real price (under 30% of the low estimate, or more than 75% below its reference). |
 | `seller_name`, `seller_country`, `seller_city` | Auction house, merchant or restaurant. |
 | `url` | The page on the seller's site. |
 | `wineapp_url` | This offer on wineauction.ai: lot, store or restaurant page. |
