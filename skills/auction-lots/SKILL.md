@@ -30,14 +30,11 @@ Read prices with [prices.md](../wineauction-reference/references/prices.md).
 
 ## Current bid and estimate
 
-A live lot's price is its current bid, else the opening bid, and bidding raises it. Houses such as Acker open far below their estimates, so the current-bid discount overstates the deal. For live lots, compute both, each with premium and per 750 ml:
+A live lot's price is its current bid, else the opening bid, and bidding raises it. The tool's discounts are at that price, with premium and per 750 ml. Houses such as Acker open far below their estimates, so an early bid overstates the deal.
 
-- at the current or opening bid (the tool's discounts);
-- at the low estimate: `price_per_bottle_usd × auction_estimate_low ÷ price` (the tool's per-bottle figure already carries the premium, currency conversion and bottle size), against the same references.
+`discount_vs_retail_pct` and `discount_vs_auction_pct` are null when the bid is still under 30% of the low estimate, or when a lot with no bid sits more than 75% below its reference: the bidding has not reached a meaningful price yet. Do not work out a discount yourself from the estimate or the bid; list such a lot with its estimate (`auction_estimate_low`–`auction_estimate_high`, whole lot, in `currency`) and say bidding has not reached a meaningful price. Rank by the tool's discounts, those lots last, and say which discount you rank by.
 
-Rank by the low-estimate discount unless the user asks otherwise, say which one you rank by, and show both. In the report, set `price_usd` to the low-estimate price with `price_label` "Low estimate incl. premium", recompute `discount_vs_retail_pct` and `discount_vs_auction_pct` from that price against `retail.price_usd` and `auction.price_usd`, set `quoted_price` to `auction_estimate_low`, and put the current-bid discounts in `flags`.
-
-For each highlighted lot also give the auction median with its sale count and last sale date, and how the low estimate compares with it. The median is for the lot's exact vintage when that vintage has sales, otherwise for all vintages pooled; when `auction.vintage_basis` is `any_vintage`, say the median pools every vintage.
+For each highlighted lot also give the auction median with its sale count and last sale date, and the house estimate beside it. The median is for the lot's exact vintage when that vintage has sales, otherwise for all vintages pooled; when `auction.vintage_basis` is `any_vintage`, say the median pools every vintage.
 
 ## Recurring watch
 
