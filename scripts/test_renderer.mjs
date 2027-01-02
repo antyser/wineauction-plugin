@@ -54,16 +54,17 @@ assert.match(table.innerHTML, /\+25% premium/);
 assert.match(table.innerHTML, /sold Oct 3/);
 assert.match(table.innerHTML, /Hammer incl\. premium/);
 assert.match(table.innerHTML, /Mixed lot/);
+assert.match(table.innerHTML, /low \$1,050/);
 assert.match(table.innerHTML, /2010 Latour &lt;b&gt; ×3; 2009 Mouton ×3/);
 assert.doesNotMatch(table.innerHTML, /undefined|null/);
 if (markup) {
   assert.match(table.innerHTML, /<span class="b am">\+33%<\/span>/);
   assert.match(table.innerHTML, /<span class="b g3">-21%<\/span>/);
-  assert.equal(document.getElementById('thRetail').textContent, 'Markup vs retail');
+  assert.equal(document.getElementById('thRetail').textContent, 'Markup vs retail median');
   assert.equal(document.getElementById('minLabel').textContent, 'Max markup');
 } else {
   assert.match(table.innerHTML, /21% below/);
-  assert.equal(document.getElementById('thRetail').textContent, 'vs Retail');
+  assert.equal(document.getElementById('thRetail').textContent, 'vs Retail median');
 }
 
 const showDoubt = document.getElementById('showDoubt');

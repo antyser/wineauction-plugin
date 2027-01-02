@@ -4,8 +4,10 @@
 
 Every wine and offer carries two reference views, in US dollars per 750 ml:
 
-- `retail`: the lowest retail price (`price_usd`) among `offer_count` offers, and how many retail offers are on sale now (`live_offer_count`).
+- `retail`: the median retail price (`median_usd`) of `offer_count` offers, which is the reference every discount is measured against; the lowest of those offers (`price_usd`); and how many are on sale now (`live_offer_count`).
 - `auction`: the median hammer price with buyer's premium (`price_usd`), with `sale_count`, `last_sale_at` and `vintage_basis`. It is the median for the exact vintage when that vintage has sales, otherwise for all vintages of the wine pooled; `vintage_basis` says which (`exact` or `any_vintage`). A wine without a vintage always gets the pooled figure.
+
+Both views price a standard bottle (700–750 ml count as one); another size is used only when the wine has never been offered in 750 ml. An offer of another size is compared by its price per 750 ml.
 
 ## What a reference rests on
 
@@ -13,26 +15,28 @@ The server picks each reference by a fixed order and returns one figure; it does
 
 | Field | Values | What it means |
 | --- | --- | --- |
-| `retail.window` | `live30d` | This vintage, at least 2 offers on sale in the last 30 days. The strongest retail reference. |
-| | `1y` | This vintage, offers seen in the past year, sold out ones included. It can rest on a single offer. |
-| | null | A Wine-Searcher figure (`source: wine_searcher`) or the latest vintages (below). |
+| `retail.median_usd` | number | The reference: the median of the offers. Discounts are measured against it. |
+| `retail.price_usd` | number | The lowest of those offers. Quote it as the cheapest price seen, never as the market price. |
+| `retail.window` | `live30d` | This vintage, offers on sale in the last 30 days. The strongest retail reference. |
+| | `1y` | This vintage, offers seen in the past year, sold out ones included. |
+| | null | The latest vintages (below). |
 | `retail.vintage_basis` | `exact` | This vintage. |
-| | `latest_vintages` | No price for this vintage: the lowest offer across the wine's 10 latest vintages. Not this vintage's price. |
+| | `latest_vintages` | No price for this vintage: prices across the wine's 10 latest vintages. Not this vintage's price. |
 | | `any_vintage` | A wine without a vintage: every vintage pooled. |
-| `retail.offer_count` | number | How many offers the price is the lowest of. Null for a Wine-Searcher figure. |
+| `retail.offer_count` | number | How many offers the median and the lowest price rest on. Under 3 of this vintage: no retail discount. |
 | `retail.market` | `GLOBAL`, or a market such as `US` | Where those offers are. |
 | `retail.live_offer_count` | number | Offers on sale now. 0 means the price is not a current one. |
 | `auction.vintage_basis` | `exact` / `any_vintage` | This vintage's sales, or every vintage of the wine pooled. |
 | `auction.sale_count`, `last_sale_at` | number, date | How many sales over the past 5 years, and the latest. |
 
-The order for retail is: live30d, then 1y, then Wine-Searcher, then the latest vintages. A 1y price from one offer therefore wins over a latest-vintages price from fifty.
+The order for retail is: at least 3 offers of this vintage, first on sale in the last 30 days (live30d), then seen in the past year (1y); then fewer offers of this vintage; then the latest vintages. A figure from one or two offers of this vintage therefore wins over a latest-vintages figure from fifty, but it carries no discount.
 
 ## When a reference is thin, check it
 
 A reference is thin when any of these hold:
 
 - `retail.offer_count` or `auction.sale_count` is 1 or 2.
-- `vintage_basis` is not `exact`, or `retail.source` is `wine_searcher`.
+- `vintage_basis` is not `exact`.
 - `auction.last_sale_at` is more than 2 years old.
 - The retail and auction references are more than 3× apart.
 
@@ -50,21 +54,21 @@ The references are market prices, not offers. Never say a wine is in stock or ca
 
 ## Discounts and markups
 
-- `discount_vs_retail_pct` and `discount_vs_auction_pct` are positive when the price is below the reference.
-- Always name the reference you quote: "18% below the auction median", not "18% off".
-- On a restaurant list both are usually negative; the negative of `discount_vs_retail_pct` is the markup over retail.
+- `discount_vs_retail_median_pct` is how far the price is below the retail median, positive when cheaper. `discount_vs_auction_pct` is the same against the auction median, and only auction lots carry it (in `evaluate_offers`, rows sent with `buyers_premium`): retail and restaurant offers are compared with retail alone.
+- Both are null when their reference rests on fewer than 3 prices of this vintage, or on another vintage. Then show the reference with its count and no percentage; never work one out yourself.
+- Always name the reference you quote: "38% below the retail median", "18% below the auction median", not "18% off".
+- On a restaurant list the retail discount is usually negative; markup is the list price per 750 ml ÷ `retail.median_usd`, the negative of `discount_vs_retail_median_pct`.
 - A live auction lot is priced at its current bid, else its opening bid, with premium. Bidding raises it, so say the discount is at the current or opening bid, not at the likely hammer price.
 
 ## Flag a reference as doubtful when
 
 - The reference is thin (above) and you did not check it.
 - `auction.sale_count` is 1 or 2: one or two sales are weak evidence.
-- `vintage_basis` is not `exact`: on auction the median pools every vintage of the wine, not this vintage's sales, and `discount_vs_auction_pct` is set against that pooled median; on retail `latest_vintages` is another vintage's price. Tell the user whenever you quote it.
+- `vintage_basis` is not `exact`: on auction the median pools every vintage of the wine, not this vintage's sales; on retail `latest_vintages` is other vintages' prices. The tools give no discount against it. Tell the user whenever you quote it.
 - `retail.live_offer_count` is 0: the retail reference is stale, not a current price.
 - The retail and auction references are more than 3× apart.
 - The retail reference is below a third of a retail list price on the same line.
-- The bottle is a half bottle or a large format: references are per 750 ml and large formats usually cost more per 750 ml. Show the printed price and size, such as "Printed $99 for 375 ml".
-- On a merchant's own list, the retail discount is exactly 0: the merchant's listing may be the reference itself. Rank by the auction discount instead.
+- The bottle is a half bottle or a large format: the references are standard-bottle prices per 750 ml, and large formats and half bottles often cost more per 750 ml, so a small gap on them is weak evidence. Show the printed price and size, such as "Printed $99 for 375 ml".
 - A matched row has neither reference: report "no market data", not a discount.
 
 ## Units and quantities

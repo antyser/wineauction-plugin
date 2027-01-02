@@ -29,9 +29,9 @@ Write `rows.json` with one object per matched row that has a unit price:
 | `seller` | the restaurant or merchant |
 | `bottles`, `size_ml` | `quantity` and `format_ml` |
 | `price_usd` | the result's `unit_price.amount` (per 750 ml) |
-| `retail_usd`, `retail_live` | `retail.price_usd`, `retail.live_offer_count` |
+| `retail_usd`, `retail_low_usd`, `retail_live` | `retail.median_usd`, `retail.price_usd`, `retail.live_offer_count` |
 | `auction_usd`, `auction_sales` | `auction.price_usd`, `auction.sale_count` |
-| `discount_vs_retail_pct`, `discount_vs_auction_pct` | as returned |
+| `discount_vs_retail_median_pct`, `discount_vs_auction_pct` | as returned; the auction one only on rows sent with `buyers_premium` |
 | `wineapp_url` | `wineapp_wine_url` |
 | `flags` | short strings for every doubt, and "Printed $99 for 375 ml" on half bottles and large formats |
 | `price_label` | text above the price; "Quoted price", or "List price" for restaurant rows |

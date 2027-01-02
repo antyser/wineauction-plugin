@@ -1,7 +1,7 @@
 interface:
   display_name: "Auction Lots"
   short_description: "Auction lots against market prices"
-  default_prompt: "Which live Acker lots are at least 20% below retail?"
+  default_prompt: "Which live Acker lots are at least 35% below retail?"
 dependencies:
   tools:
     - type: "mcp"

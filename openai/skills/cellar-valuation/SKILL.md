@@ -13,7 +13,7 @@ Pass `skill: "cellar-valuation"` on every WineAuction tool call you make for thi
 
 1. Read the list into rows of `{name, vintage, bottles, size_ml}`, using the text-extraction and naming rules in [parse-list.md](../../shared/references/parse-list.md) (no price field). Save them to `cellar.json`.
 2. Call `search_wines` with a `wines` list of up to 10 `{query, vintage}` per call, one call after another, saving each response ([fields](../../shared/references/tools/search_wines.md)). Check `resolved_wines`: retry a not-found name once with a fuller producer, cuvée or appellation, then list it as not valued.
-3. Per row, multiply each reference per 750 ml by the bottles, adjusting for size (a magnum counts as 2 × 750 ml, a half as 0.5) and flag non-750 formats, since large formats usually trade above that.
+3. Per row, multiply the retail median (`retail.median_usd`) and the auction median (`auction.price_usd`) per 750 ml by the bottles, adjusting for size (a magnum counts as 2 × 750 ml, a half as 0.5) and flag non-750 formats, since large formats usually trade above that.
 4. Apply [prices.md](../../shared/references/prices.md): a value resting on 1–2 sales or on references more than 3× apart is flagged, and a row with neither reference counts as "no market data", not zero.
 
 ## Present

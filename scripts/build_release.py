@@ -19,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = "wineauction-plugin/"
-VERSION = "1.5.1"
+VERSION = "1.6.0"
 MCP_URL = "https://wineauction.ai/api/mcp"
 FIXTURE_ATTACHMENT = (
     "https://github.com/antyser/wineauction-plugin/releases/download/"
@@ -312,7 +312,8 @@ def exercise_renderer(files: dict[str, bytes]) -> None:
                         "status": "sold",
                         "sold_at": "2026-10-03T18:00:00Z",
                         "retail_usd": 1200,
-                        "discount_vs_retail_pct": 21,
+                        "retail_low_usd": 1050,
+                        "discount_vs_retail_median_pct": 21,
                         "flags": [],
                     },
                     {
@@ -324,7 +325,7 @@ def exercise_renderer(files: dict[str, bytes]) -> None:
                         "bottles": 6,
                         "price_usd": 400,
                         "retail_usd": 300,
-                        "discount_vs_retail_pct": -33,
+                        "discount_vs_retail_median_pct": -33,
                         "flags": [],
                     },
                     {

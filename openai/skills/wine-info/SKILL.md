@@ -21,5 +21,5 @@ Pass `skill: "wine-info"` on every WineAuction tool call you make for this skill
 
 - Per wine and vintage: the retail reference with its listing count, the auction median with its sale count and last sale date, and the wine's wineauction.ai page.
 - Reviews: author, the returned text (it often starts with the score) and the link. Say when none are available; never supply a score from elsewhere.
-- Offers, cheapest per 750 ml first: seller and city, type, bottles and size, price, both discounts and the seller link. Mark pre-arrival offers and auction end times. When nothing is listed, say so.
+- Offers, cheapest per 750 ml first: seller and city, type, bottles and size, price, the discount vs the retail median (auction lots also vs the auction median) and the seller link. Mark pre-arrival offers and auction end times. When nothing is listed, say so.
 - Vintage comparisons as a short table. More than about 10 wines: an HTML page per [report.md](../../shared/references/report.md).

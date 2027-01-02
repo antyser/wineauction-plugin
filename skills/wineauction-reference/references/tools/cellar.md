@@ -83,7 +83,7 @@ Wine rows email the user when the wine appears or gets cheaper. Wider alerts sen
 | `query`, `limit`, `cursor` | Filter by name, note, producer or region, and page. |
 | `id` | Instead list the offers that match that alert now, new ones first (`new`, `new_count`). Doesn't clear the "new" mark on wineauction.ai. |
 
-`items` holds wines (current lowest offer, discount against the retail reference, retail reference, auction median) and wider alerts (`kind` producer, region, query or vintage), each with its conditions, `alerts` and `cadence`. `lots` (first page only, up to `limit`; `more_lots` counts the rest) holds saved auction lots with house, price, end time, `max_bid` and reminder.
+`items` holds wines (current lowest offer, discount against the retail median, retail reference, auction median) and wider alerts (`kind` producer, region, query or vintage), each with its conditions, `alerts` and `cadence`. `lots` (first page only, up to `limit`; `more_lots` counts the rest) holds saved auction lots with house, price, end time, `max_bid` and reminder.
 
 ## remove_wishlist_items
 
