@@ -17,7 +17,7 @@ Call `search_wines` with a `wines` list of up to 10 `{query, vintage}` (or `lwin
 - Bottle-equivalents per part: `bottles × bottle_size_ml / 750`.
 - Lot retail value: Σ part retail median per 750 ml × its bottle-equivalents. Lot auction value: the same with the auction view. Compute each only when every part has that reference; otherwise give the covered share ("auction value covers 9 of 12 bottles").
 - Lot price in USD: `price` (or the estimate) × (1 + `auction_buyers_premium_pct` ÷ 100), converted from `currency` to USD when it is not USD, saying which price and which exchange rate you used. Without a rate, do not price a non-USD lot. Say whether it is the listed price, final price or estimate.
-- Lot discount vs retail, in percent = (1 − lot price ÷ lot retail value) × 100, rounded to one decimal; the same for auction.
+- Lot discount vs retail, in percent = (1 − lot price ÷ lot retail value) × 100, rounded to one decimal; the same for auction. Give a lot discount only when every part's reference rests on at least 3 prices of its exact vintage; otherwise give the values without a percentage.
 - For the report: `price_usd` = lot price ÷ total bottle-equivalents, `retail_usd` and `auction_usd` = lot value ÷ total bottle-equivalents, the two discounts as computed (`discount_vs_retail_median_pct`, `discount_vs_auction_pct`), `mixed_items` with every part, and a flag for any weak or missing part.
 
 Show the breakdown in chat for the lots you highlight: each part with bottles, size and reference, then the totals.

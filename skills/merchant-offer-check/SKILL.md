@@ -21,7 +21,7 @@ Pass `skill: "merchant-offer-check"` on every WineAuction tool call you make for
 
 ## In chat
 
-- For one quote: the per-bottle price, both references, both discounts, and a plain verdict naming the reference it rests on.
+- For one quote: the per-bottle price, the retail median with its discount, the auction median as context, and a plain verdict naming the reference it rests on.
 - For a list: the five rows furthest below a reference, leaving out flagged rows; anything clearly above both references; pre-arrival and futures rows marked as such.
 - When the user also asks about reviews, call `search_wines` with the matched `lwin7` and `vintage` and quote `reviews[]` as the wine-info skill does.
 
@@ -36,6 +36,6 @@ When the user wants new merchant emails checked on a schedule (often offered by 
 1. Search the inbox for wine merchant emails and newsletters received since the previous run (first run: the last 7 days). When the previous run is not available in the task's history, use the last day for a daily task and the last 7 days for a weekly one.
 2. Parse each email's offers into rows as in step 1 above and evaluate them with `evaluate_offers`, 25 rows per call.
 3. Keep only rows that meet the user's threshold (default: `discount_vs_retail_median_pct` at least 35), leaving out flagged rows and weak matches. Rank by discount, then by fit with the user's saved preference note (`get_preference`) when there is one.
-4. Report only deals not reported in an earlier run: wine and vintage, merchant, price per 750 ml, both references and discounts, and the email's subject and date. Nothing new → a one-line "no new deals" or no notification, as the client allows.
+4. Report only deals not reported in an earlier run: wine and vintage, merchant, price per 750 ml, the discount vs the retail median, the auction median, and the email's subject and date. Nothing new → a one-line "no new deals" or no notification, as the client allows.
 
 Only the wine names and prices go to WineAuction; the emails stay with the user's agent. Do not store the watch anywhere else, and say how to pause or delete the task.

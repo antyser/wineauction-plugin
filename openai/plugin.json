@@ -37,7 +37,7 @@
           "positive": [
             {
               "description": "Wine info · discover live auctions, then scan named-sale and house lots",
-              "prompt": "List up to three live Acker wine auctions ending soonest. For the soonest sale, show up to 25 live lots from that sale, then show up to 25 live Acker-house lots at least 20% below retail. Label the sale results and house results separately and link each lot.",
+              "prompt": "List up to three live Acker wine auctions ending soonest. For the soonest sale, show up to 25 live lots from that sale, then show up to 25 live Acker-house lots at least 35% below the retail median. Label the sale results and house results separately and link each lot.",
               "tools_triggered": "list_auctions, list_offers",
               "expected_behavior": "Calls list_auctions with status live and house acker, then uses the selected sale slug and the house scope in list_offers. Returns current lots, price and reference discounts, and seller links; it does not imply that a bid was placed."
             },

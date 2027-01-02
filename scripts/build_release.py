@@ -325,7 +325,7 @@ def exercise_renderer(files: dict[str, bytes]) -> None:
                         "bottles": 6,
                         "price_usd": 400,
                         "retail_usd": 300,
-                        "discount_vs_retail_pct": -33,
+                        "discount_vs_retail_median_pct": -33,
                         "flags": [],
                     },
                     {

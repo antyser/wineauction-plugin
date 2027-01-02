@@ -29,7 +29,7 @@ Only after the user says yes.
    - Make that `list_offers` call with `skill` set to the skill that offered the watch.
    - Leave out mixed lots without references and rows whose reference rests on one or two offers or sales ([prices.md](prices.md)).
    - When the previous run's report is available in the task's history, report only offers whose `offer_id` is new or whose `price_per_bottle_usd` dropped; otherwise report the current top five and say they may repeat.
-   - For each: wine and vintage, seller, price per 750 ml, both references and discounts, the auction end time, and the seller and wineauction.ai links. Nothing to report → one line or no notification, as the client allows.
+   - For each: wine and vintage, seller, price per 750 ml, both references, the discount vs the retail median (auction lots also vs the auction median), the auction end time, and the seller and wineauction.ai links. Nothing to report → one line or no notification, as the client allows.
    - When the answer's `usage` shows a monthly limit with fewer `remaining_lookups` than the runs left before `resets_at`, say once that the watch will stop when they run out and suggest running it less often.
    - When the answer has a `usage_limit` object (the account's lookups are used up until `resets_at`), report its `message`, `resets_at` and `upgrade_url` once and stop that run.
 4. Tell the user the task's name, when it runs, and how to pause or delete it. For a single sale, give its end date and say to delete the task after it, or have the task stop reporting once every lot has ended.

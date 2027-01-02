@@ -20,6 +20,6 @@ Pass `skill: "merchant-offer-check"` on every WineAuction tool call you make for
 
 ## In chat
 
-- For one price: the price per 750 ml, both references, how far it sits from each, and which reference the comparison rests on.
+- For one price: the price per 750 ml, the retail median and how far it sits from it, the auction median as context, and which reference the comparison rests on.
 - For a list: the rows furthest below and furthest above a reference, leaving out flagged rows, and futures rows marked as such.
 - When the user also asks about reviews, call `search_wines` with the matched `lwin7` and `vintage` and quote `reviews[]` as the wine-info skill does.

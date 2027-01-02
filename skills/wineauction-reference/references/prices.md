@@ -21,7 +21,7 @@ The server picks each reference by a fixed order and returns one figure; it does
 | | `1y` | This vintage, offers seen in the past year, sold out ones included. |
 | | null | The latest vintages (below). |
 | `retail.vintage_basis` | `exact` | This vintage. |
-| | `latest_vintages` | No price for this vintage: the lowest offer across the wine's 10 latest vintages. Not this vintage's price. |
+| | `latest_vintages` | No price for this vintage: prices across the wine's 10 latest vintages. Not this vintage's price. |
 | | `any_vintage` | A wine without a vintage: every vintage pooled. |
 | `retail.offer_count` | number | How many offers the median and the lowest price rest on. Under 3 of this vintage: no retail discount. |
 | `retail.size_basis`, `auction.size_basis` | `same_size` / `converted` | Prices of this bottle size, or standard bottles scaled by volume. |
