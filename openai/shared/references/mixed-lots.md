@@ -10,7 +10,7 @@ A mixed lot (or mixed case) is one price for several different wines. The tools 
 
 ## 2. Price each wine
 
-Call `search_wines` with a `wines` list of up to 10 `{query, vintage}` (or `lwin7`) per call and take each wine's retail median (`retail.median_usd`) and auction median (`auction.price_usd`). Apply [prices.md](prices.md) to each part: a part whose reference rests on 1–2 offers or sales, a stale retail reference (`live_offer_count` 0), references more than 3× apart, or a `size_basis` of `converted` is weak. List any part that was not found.
+Call `search_wines` with a `wines` list of up to 10 `{query, vintage}` (or `lwin7`) per call and take each wine's retail median (`retail.median_usd`) and auction median (`auction.price_usd`). Apply [prices.md](prices.md) to each part: a part whose reference rests on 1–2 offers or sales, a stale retail reference (`live_offer_count` 0), references more than 3× apart, or a half bottle or large format (references are per 750 ml of standard bottles) is weak. List any part that was not found.
 
 ## 3. Add up the lot
 

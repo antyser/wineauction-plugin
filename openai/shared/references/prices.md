@@ -7,7 +7,7 @@ Every wine and offer carries two reference views, in US dollars per 750 ml:
 - `retail`: the median retail price (`median_usd`) of `offer_count` offers, which is the reference every discount is measured against; the lowest of those offers (`price_usd`); and how many are on sale now (`live_offer_count`).
 - `auction`: the median hammer price with buyer's premium (`price_usd`), with `sale_count`, `last_sale_at` and `vintage_basis`. It is the median for the exact vintage when that vintage has sales, otherwise for all vintages of the wine pooled; `vintage_basis` says which (`exact` or `any_vintage`). A wine without a vintage always gets the pooled figure.
 
-Both views compare like with like: a magnum with magnums, a half bottle with half bottles (700–750 ml count as standard). When a size has fewer than 3 prices, the view comes from standard bottles scaled by volume and `size_basis` is `converted`; in `list_offers` rows an absent `size_basis` means the same size. Every figure is still USD per 750 ml.
+Both views price a standard bottle (700–750 ml count as one); another size is used only when the wine has never been offered in 750 ml. An offer of another size is compared by its price per 750 ml.
 
 ## What a reference rests on
 
@@ -24,20 +24,19 @@ The server picks each reference by a fixed order and returns one figure; it does
 | | `latest_vintages` | No price for this vintage: prices across the wine's 10 latest vintages. Not this vintage's price. |
 | | `any_vintage` | A wine without a vintage: every vintage pooled. |
 | `retail.offer_count` | number | How many offers the median and the lowest price rest on. Under 3 of this vintage: no retail discount. |
-| `retail.size_basis`, `auction.size_basis` | `same_size` / `converted` | Prices of this bottle size, or standard bottles scaled by volume. |
 | `retail.market` | `GLOBAL`, or a market such as `US` | Where those offers are. |
 | `retail.live_offer_count` | number | Offers on sale now. 0 means the price is not a current one. |
 | `auction.vintage_basis` | `exact` / `any_vintage` | This vintage's sales, or every vintage of the wine pooled. |
 | `auction.sale_count`, `last_sale_at` | number, date | How many sales over the past 5 years, and the latest. |
 
-The order for retail is: at least 3 offers of this vintage in this bottle size, else in standard bottles scaled by volume, first on sale in the last 30 days (live30d), then seen in the past year (1y); then fewer offers of this vintage; then the latest vintages. A figure from one or two offers of this vintage therefore wins over a latest-vintages figure from fifty, but it carries no discount.
+The order for retail is: at least 3 offers of this vintage, first on sale in the last 30 days (live30d), then seen in the past year (1y); then fewer offers of this vintage; then the latest vintages. A figure from one or two offers of this vintage therefore wins over a latest-vintages figure from fifty, but it carries no discount.
 
 ## When a reference is thin, check it
 
 A reference is thin when any of these hold:
 
 - `retail.offer_count` or `auction.sale_count` is 1 or 2.
-- `vintage_basis` is not `exact`, or `size_basis` is `converted`.
+- `vintage_basis` is not `exact`.
 - `auction.last_sale_at` is more than 2 years old.
 - The retail and auction references are more than 3× apart.
 
@@ -69,7 +68,7 @@ The references are market prices, not listings.
 - `retail.live_offer_count` is 0: the retail reference is stale, not a current price.
 - The retail and auction references are more than 3× apart.
 - The retail reference is below a third of a retail list price on the same line.
-- The bottle is a half bottle or a large format and `size_basis` is `converted`: the reference comes from standard bottles, and large formats usually cost more per 750 ml. Show the printed price and size, such as "Printed $99 for 375 ml".
+- The bottle is a half bottle or a large format: the references are standard-bottle prices per 750 ml, and large formats and half bottles often cost more per 750 ml, so a small gap on them is weak evidence. Show the printed price and size, such as "Printed $99 for 375 ml".
 - A matched row has neither reference: report "no market data", not a discount.
 
 ## Units and quantities

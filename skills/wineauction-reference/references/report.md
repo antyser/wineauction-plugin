@@ -15,7 +15,6 @@ Build `rows.json` with one row per offer (rows from `evaluate_offers` are descri
 | `bottles`, `size_ml` | `bottles`, `bottle_size_ml` |
 | `price_usd` | `price_per_bottle_usd` |
 | `retail_usd`, `retail_low_usd`, `retail_live` | `retail.median_usd`, `retail.price_usd`, `retail.live_offer_count` |
-| `retail_converted`, `auction_converted` | true when that view's `size_basis` is `converted` |
 | `auction_usd`, `auction_sales` | `auction.price_usd`, `auction.sale_count` |
 | `discount_vs_retail_median_pct`, `discount_vs_auction_pct` | as returned; the auction one only on auction lots |
 | `url` | the seller's page for the offer |

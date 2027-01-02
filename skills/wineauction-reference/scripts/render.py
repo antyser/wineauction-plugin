@@ -35,8 +35,6 @@ def normalize(row: dict) -> dict:
     out.setdefault("price_usd", first(row.get("price_per_bottle_usd"), unit.get("amount") if isinstance(unit, dict) else None))
     out.setdefault("retail_usd", retail.get("median_usd"))
     out.setdefault("retail_low_usd", retail.get("price_usd"))
-    out.setdefault("retail_converted", retail.get("size_basis") == "converted")
-    out.setdefault("auction_converted", auction.get("size_basis") == "converted")
     out.setdefault("retail_live", retail.get("live_offer_count"))
     out.setdefault("auction_usd", auction.get("price_usd"))
     out.setdefault("auction_sales", auction.get("sale_count"))

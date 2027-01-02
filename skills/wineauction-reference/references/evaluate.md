@@ -30,7 +30,6 @@ Write `rows.json` with one object per matched row that has a unit price:
 | `bottles`, `size_ml` | `quantity` and `format_ml` |
 | `price_usd` | the result's `unit_price.amount` (per 750 ml) |
 | `retail_usd`, `retail_low_usd`, `retail_live` | `retail.median_usd`, `retail.price_usd`, `retail.live_offer_count` |
-| `retail_converted`, `auction_converted` | true when that view's `size_basis` is `converted` |
 | `auction_usd`, `auction_sales` | `auction.price_usd`, `auction.sale_count` |
 | `discount_vs_retail_median_pct`, `discount_vs_auction_pct` | as returned; the auction one only on rows sent with `buyers_premium` |
 | `wineapp_url` | `wineapp_wine_url` |
