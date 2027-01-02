@@ -14,8 +14,9 @@ Build `rows.json` with one row per offer (rows from `evaluate_offers` are descri
 | `seller` | `seller_name`, plus `auction_name` for a sale |
 | `bottles`, `size_ml` | `bottles`, `bottle_size_ml` |
 | `price_usd` | `price_per_bottle_usd` |
-| `retail_usd`, `retail_live`, `auction_usd`, `auction_sales` | the `retail` and `auction` views |
-| `discount_vs_retail_pct`, `discount_vs_auction_pct` | as returned |
+| `retail_usd`, `retail_low_usd`, `retail_live` | `retail.median_usd`, `retail.price_usd`, `retail.live_offer_count` |
+| `auction_usd`, `auction_sales` | `auction.price_usd`, `auction.sale_count` |
+| `discount_vs_retail_median_pct`, `discount_vs_auction_pct` | as returned; the auction one only on auction lots |
 | `url` | the seller's page for the offer |
 | `wineapp_url` | the offer's `wineapp_url`, else the wine's |
 | `ends_at` | `auction_end_time` |
@@ -48,7 +49,7 @@ python3 ../../shared/scripts/render.py rows.json report.html \
   --skipped "Skipped 12 by-the-glass, 140 spirits, 10 cocktails."
 ```
 
-`--markup` shows markup over each reference (+N%, green at 0 or below, amber to 100%, red above) instead of discount: the badge columns, the filter, the best-value cards and their text all switch. Use it for restaurant lists.
+`--markup` shows markup over the retail median (+N%, green at 0 or below, amber to 100%, red above) instead of discount: the badge columns, the filter, the best-value cards and their text all switch. Use it for restaurant lists.
 
 `--not-found` and `--skipped` are optional. The page has best-value cards, a table with group tabs, a minimum-discount filter, a maximum price, sort, search, a doubtful-reference toggle and the not-found list. It flags an auction price from 1–2 sales and references more than 3× apart by itself, needs no server, and follows light or dark mode. When nothing matched, skip the page. Follow [design-system.md](design-system.md) for any other HTML view.
 
